@@ -11,7 +11,7 @@ A band simulator set in Malaysia, in English and Malay. You are 21, with a guita
 - **Camera, light and shadow:** Auto, Full or Simple in Settings. Simple is for older phones.
 - **Posters:** any gig can become a picture to save or send.
 
-No build step and no outside services. Open `index.html` through any web server, or publish this folder with GitHub Pages. Progress is saved in the browser, and Settings has a save code for moving to another device.
+No build step. Google sign-in, optional cloud saves and private feedback use the existing Beyond Games Firebase project; gameplay and guest progress work offline. Open `index.html` through any web server, or publish this folder with GitHub Pages. Guest progress is saved in the browser, and Settings retains the original save code. Account / Cloud saves offers separate account progress, explicit copy, download/restore, conflict-aware sync and deletion of the cloud record. Guest saves are never replaced by account progress. The Firebase game ID is road-to-be-legend (add it to the existing allowlist for saves and feedback).
 
 ## Files
 
@@ -35,3 +35,5 @@ No build step and no outside services. Open `index.html` through any web server,
 - `sw.js` offline play; raise the number in `CACHE` whenever a file changes
 
 All people, bands, venues, brands and songs are made up. Fonts: Dela Gothic One, Gochi Hand and Instrument Sans, under the SIL Open Font License (see `fonts/`).
+
+Tests: npm test checks career/collection/daily/settings round trips, guest/account isolation, feedback payload and cloud framing. The service worker caches local assets only; Google sign-in requires internet.

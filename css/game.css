@@ -272,3 +272,6 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 }
 @media (orientation: landscape) and (max-height: 480px) { .logo { font-size: 27px; line-height: 1.05; } .logo br { display: none; } #app[data-k=title] #panel { padding-block: 10px; } .tag { font-size: 14px; margin-bottom: 0; } }
 @media (hover: hover) { button:hover:not(:disabled):not([aria-pressed=true]):not(.poster):not(.ad) { background: var(--ink); color: #fff; } #tabs button:hover:not([aria-selected=true]) { background: var(--night); } #tabs button[aria-selected=true]:hover { background: var(--yel); color: var(--ink); } .poster:hover, .ad:hover { transform: translateY(-2px); } }
+
+/* Compact account and feedback controls; no game-wide status banner. */
+.rtl-account-links{margin-top:4px}.rtl-account-links button{font-size:14px;min-height:44px;text-align:center;overflow-wrap:anywhere}.rtl-cloud-status{font-size:13px;line-height:1.4;margin:0;color:var(--ink);overflow-wrap:anywhere}.rtl-cloud-status[data-tone=warning]{color:#a51d2a}.rtl-cloud-status[data-tone=success]{color:#0f6250}

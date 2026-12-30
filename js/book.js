@@ -2,7 +2,7 @@
    Everything stays in this browser. */
 ((R) => {
   const { E, clamp } = R, K = 'road-to-be-legend-book', D = 'road-to-be-legend-daily';
-  const get = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+  const get = k => { try { return JSON.parse(globalThis.RTLStorage.getItem(k)) || {}; } catch { return {}; } }, set = (k, v) => { try { globalThis.RTLStorage.setItem(k, JSON.stringify(v)); } catch { } };
   const B = R.B = {}; let b = null, d = null;
   const book = () => { if (!b) { b = get(K); for (const k of ['songs', 'fits', 'tales', 'posters', 'seen']) if (!b[k] || typeof b[k] !== 'object') b[k] = {}; } return b; };
   const days = () => { if (!d) { d = get(D); if (!d.days || typeof d.days !== 'object') d.days = {}; } return d; };
