@@ -185,7 +185,7 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 /* ---------- title and full pictures ---------- */
 #app[data-k=title] { grid-template: "scene" minmax(0, 1fr) "panel" auto / minmax(0, 1fr); }
 #app[data-k=title] #panel { background: var(--ink); color: #fff; padding: 0 16px 16px; gap: 9px; overflow: visible; }
-.logo { font: 400 clamp(40px, 13.4vw, 74px)/.94 var(--show); color: var(--paper); margin-top: -1.12em; position: relative; text-align: center; paint-order: stroke fill; -webkit-text-stroke: 9px var(--ink); }
+.logo { font: 400 clamp(40px, 13.4vw, 74px)/.94 var(--show); color: var(--paper); margin-top: -1.12em; padding-bottom: .26em; position: relative; text-align: center; paint-order: stroke fill; -webkit-text-stroke: 9px var(--ink); }
 .tag { text-align: center; font-size: 15px; color: #e6e1fb; max-width: 40ch; margin-inline: auto; }
 #app[data-k=title] .quiet { color: #fff; border-color: #fff; min-height: 46px; padding: 8px 6px; }
 #app[data-k=title] .go { color: var(--ink); }
