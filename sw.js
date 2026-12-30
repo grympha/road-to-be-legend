@@ -1,6 +1,6 @@
 /* Keeps the whole game on the device so it plays with no internet.
    After changing any file, raise the number so players get the new version. */
-const CACHE = 'road-to-be-legend-6';
+const CACHE = 'road-to-be-legend-7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'css/game.css',
   'js/data.js', 'js/story.js', 'js/more.js', 'js/engine.js', 'js/world.js', 'js/book.js', 'js/music.js', 'js/art.js', 'js/people.js', 'js/light.js', 'js/places.js', 'js/scenes.js', 'js/live.js', 'js/card.js', 'js/gig.js', 'js/extra.js', 'js/ui.js',
   'fonts/dela-gothic-one.woff2', 'fonts/gochi-hand.woff2', 'fonts/instrument-sans-500.woff2', 'fonts/instrument-sans-700.woff2',

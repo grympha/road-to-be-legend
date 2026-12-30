@@ -275,3 +275,9 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 
 /* Compact account and feedback controls; no game-wide status banner. */
 .rtl-account-links{margin-top:4px}.rtl-account-links button{font-size:14px;min-height:44px;text-align:center;overflow-wrap:anywhere}.rtl-cloud-status{font-size:13px;line-height:1.4;margin:0;color:var(--ink);overflow-wrap:anywhere}.rtl-cloud-status[data-tone=warning]{color:#a51d2a}.rtl-cloud-status[data-tone=success]{color:#0f6250}
+
+/* Optional studio support: uses the menu palette and opens outside the game. */
+.rtl-account-links .rtl-support-link{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.25;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.rtl-account-links .rtl-support-link:hover{background:var(--yel);color:var(--ink);border-color:var(--ink)}
+.rtl-account-links .rtl-support-link:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#app[data-k=title] .rtl-account-links .rtl-support-link:not(:hover){color:#fff;border-color:#fff}
