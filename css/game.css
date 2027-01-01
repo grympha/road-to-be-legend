@@ -283,6 +283,7 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 .song .own { margin-top: 7px; padding: 6px 12px; }
 .song .mine { font: 400 17px/1.25 var(--hand); margin-top: 4px; overflow-wrap: anywhere; }
 .hook { overflow-wrap: anywhere; }
+#sheet [id^=n-c] { min-height: 1.4em; margin: 7px 0 10px; }
 .small.over { color: #a51d2a; opacity: 1; font-weight: 700; }
 .set u { text-decoration: none; font-weight: 700; }
 .set .yes { color: #0a5a46; } .set .no { color: #9c1420; }
