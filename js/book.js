@@ -2,11 +2,13 @@
    Everything stays in this browser. */
 ((R) => {
   const { E, clamp } = R, K = 'road-to-be-legend-book', D = 'road-to-be-legend-daily';
-  const get = k => { try { return JSON.parse(globalThis.RTLStorage.getItem(k)) || {}; } catch { return {}; } }, set = (k, v) => { try { globalThis.RTLStorage.setItem(k, JSON.stringify(v)); } catch { } };
-  const B = R.B = {}; let b = null, d = null;
+  /* accounts choose where things are kept; a copy without accounts uses the browser's own storage */
+  const box = () => globalThis.RTLStorage || localStorage;
+  const get = k => { try { return JSON.parse(box().getItem(k)) || {}; } catch { return {}; } }, set = (k, v) => { try { box().setItem(k, JSON.stringify(v)); } catch { } };
+  const B = R.B = {}; let b = null, d = null, w = null;
   const book = () => { if (!b) { b = get(K); for (const k of ['songs', 'fits', 'tales', 'posters', 'seen']) if (!b[k] || typeof b[k] !== 'object') b[k] = {}; } return b; };
   const days = () => { if (!d) { d = get(D); if (!d.days || typeof d.days !== 'object') d.days = {}; } return d; };
-  B.reload = () => { b = d = null; }; B.data = () => ({ book: book(), daily: days() });
+  B.reload = () => { b = d = w = null; }; B.data = () => ({ book: book(), daily: days() });
   B.merge = x => { if (!x) return; const me = book(), dd = days(); for (const k of ['songs', 'fits', 'tales', 'seen']) for (const i in x.book?.[k] || {}) me[k][i] ||= x.book[k][i]; for (const i in x.book?.posters || {}) me.posters[i] = Math.max(me.posters[i] || 0, +x.book.posters[i] || 0); for (const i in x.daily?.days || {}) { const a = x.daily.days[i]; if (a && a.s > (dd.days[i]?.s || 0)) dd.days[i] = a; } set(K, me); set(D, dd); };
 
   B.has = (k, id) => !!book()[k][id];
@@ -37,9 +39,22 @@
   const made = {};
   B.day = key => {
     if (made[key]) return made[key]; const r = mixer('gig ' + key), pick = a => a[Math.floor(r() * a.length)]; for (let i = 0; i < 3; i++) r();
-    const pool = R.VENUES.filter(v => v.tier !== 6), tw = pick(Object.keys(R.TWIST)), v = pick(pool), th = pick(Object.keys(R.THEMES)), g = pick(Object.keys(R.GENRES)), crew = ['drum', 'bass', 'git', 'key'].map(q => pick(Object.keys(R.CAST).filter(k => R.CAST[k].role === q)));
+    const pool = R.VENUES.filter(v => v.tier !== 6), tw = pick(Object.keys(R.TWIST)), v = pick(pool), th = pick(Object.keys(R.THEMES)), g = pick(Object.keys(R.GENRES).slice(0, key < '2027-01-04' ? 6 : 99)), crew = ['drum', 'bass', 'git', 'key'].map(q => pick(Object.keys(R.CAST).filter(k => R.CAST[k].role === q)));
     return made[key] = { key, v: v.id, tw, song: { id: 0, t: pick(R.THEMES[th].titles), th, g, q: 70, p: 70, seed: Math.floor(r() * 1e9), rel: 0 }, crew, reza: .34 + r() * .3 };
   };
+  /* ---------- a chorus in the player's own words ----------
+     Kept under its own name in this browser, away from the career, so an account never copies it anywhere.
+     { song number: [line 1, line 2] } */
+  const OWN = 'road-to-be-legend-chorus', MOST = 120;
+  B.LONG = 13; /* syllables that fit in one breath */
+  B.clean = s => [...String(s ?? '').normalize('NFC').replace(/[\u2018\u2019\u02bc]/g, '’').replace(/[^\p{L}\p{M}\p{N}'’,.!?& -]/gu, ' ').replace(/\s+/g, ' ').trim()].slice(0, 40).join('').trim();
+  B.beats = s => { const x = B.clean(s); return x ? R.M.syllables(x, 1).length : 0; };
+  const own = () => { if (!w) { w = {}; const x = get(OWN); for (const k of Object.keys(x)) { const l = lines(x[k]); if (/^\d{1,10}$/.test(k) && l) w[k] = l; } } return w; };
+  const lines = a => { if (!Array.isArray(a)) return null; const l = a.slice(0, 2).map(B.clean).filter(x => x && /[\p{L}\p{N}]/u.test(x) && B.beats(x) <= B.LONG); return l.length ? l : null; };
+  B.own = s => s && s.id && !s.cover ? own()[s.seed] : undefined;
+  B.setOwn = (s, a) => { const o = own(), l = lines(a); delete o[s.seed]; if (l) { const k = Object.keys(o); if (k.length >= MOST) delete o[k[0]]; o[s.seed] = l; } set(OWN, o); return l; };
+  B.ownOf = S => { const o = {}; for (const s of S.songs) { const l = B.own(s); if (l) o[s.seed] = l; } return Object.keys(o).length ? o : undefined; };
+  B.ownIn = (S, x) => { if (x && typeof x === 'object') for (const s of S.songs) if (Object.prototype.hasOwnProperty.call(x, s.seed)) B.setOwn(s, x[s.seed]); };
   /* the most that steady playing can earn, used to set stars and Reza's score */
   B.par = ch => { let c = 0, s = 0; for (const n of ch.notes) { c++; const m = c >= 50 ? 4 : c >= 25 ? 3 : c >= 10 ? 2 : 1; s += 100 * m + (n.d ? n.d * 120 * m + 50 * m : 0); } return s + 400; };
   B.best = key => days().days[key] || null;

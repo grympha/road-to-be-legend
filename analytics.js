@@ -81,7 +81,7 @@
       const host=document.querySelector('footer');const row=document.createElement('div');row.style.cssText='text-align:center;padding:4px 8px';row.append(settings);if(host)host.after(row);else document.body.append(row);
     }
     document.addEventListener('click',e=>{if(e.target.closest?.('[data-bg-privacy]'))show()});
-    new MutationObserver(updateSettings).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    new MutationObserver(()=>{updateSettings();if(prompt){close();show()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     if(consent==='unset'&&live)show();
     else begin();
   }

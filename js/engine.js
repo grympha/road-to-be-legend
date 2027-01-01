@@ -113,10 +113,13 @@
     return Math.round(clamp(.27 * S.tight + .3 * q + .15 * p + .24 * skill(S) + .06 * mood(S) + (S.gear.gitar ? 3 : 0) + (S.gear.lampu ? 5 : 0) - (S.en < 30 ? (30 - S.en) * .4 : 0) - (3 - Math.min(3, S.members.length)) * 7));
   };
   /* how this band plays a song: who is in it, and what the song is about */
-  E.sound = (S, s, full) => ({ th: s.th, full: full ? 1 : 0, crew: Object.fromEntries(S.members.map(m => [R.CAST[m.id].role, m.id])) });
+  E.sound = (S, s, full) => ({ th: s.th, full: full ? 1 : 0, own: R.B?.own?.(s), crew: Object.fromEntries(S.members.map(m => [R.CAST[m.id].role, m.id])) });
   E.cover = () => ({ id: 0, t: ['An old hit, as a cover', 'Lagu lama, versi cover'], th: 'malam', g: 'balada', q: 26, p: 45, seed: 77, rel: null, cover: 1 });
   E.bestSet = (S, n) => { const a = [...S.songs].sort((x, y) => (y.q * 2 + y.p + (y.rel != null ? 10 : 0)) - (x.q * 2 + x.p + (x.rel != null ? 10 : 0))).slice(0, n); while (a.length < n) a.push(E.cover()); return a; };
   E.venue = id => R.VENUES.find(v => v.id === id);
+  /* 1 if this crowd loves the style, -1 if it leaves them cold */
+  E.tastes = v => (R.TASTE[v.id] || '|').split('|').map(x => x.split(' ').filter(Boolean));
+  E.taste = (v, g) => { const [a, b] = E.tastes(v); return a.includes(g) ? 1 : b.includes(g) ? -1 : 0; };
   E.gigCost = (S, v) => cost(S, v.cost * (S.gear.van && v.tier < 4 ? .5 : 1));
   /* how ready a band must be for this place. World tours get tougher every year */
   E.need = (S, v) => v.tier === 7 ? NEED[7] + Math.min(18, Math.floor((S.m - (S.era?.m ?? S.m)) / 12) * 3) : NEED[v.tier] + (v.key && v.tier < 6 ? 4 : 0);
@@ -148,9 +151,10 @@
     const o = S.now.o, v = E.venue(o.v), set = setIds.map(id => S.songs.find(s => s.id === id) || E.cover());
     const ready = E.ready(S, set), need = E.need(S, v);
     const base0 = clamp(47 + (ready - need) * 1.35, 5, 100);
+    const taste = avg(set.map(s => s.cover ? 0 : E.taste(v, s.g)));
     const known = avg(set.map(s => s.rel != null ? 1 : s.cover ? .1 : .45));
     /* a prepared band carries the night, but not if the songs fall apart on stage */
-    let score = base0 * .5 * (.4 + .6 * Math.min(1, perf.acc / .6)) + perf.acc * 100 * .46 + perf.crowd * .55 + known * 5 + S.hype * .6 + (S.gear.fest ? 3 : 0) + (perk(S, 'wild') ? 3 : 0) + (S.gear.lampu ? 3 : 0) - (v.listen && set[0].g === 'punk' ? 4 : 0);
+    let score = base0 * .5 * (.4 + .6 * Math.min(1, perf.acc / .6)) + perf.acc * 100 * .46 + perf.crowd * .55 + known * 5 + S.hype * .6 + (S.gear.fest ? 3 : 0) + (perk(S, 'wild') ? 3 : 0) + (S.gear.lampu ? 3 : 0) + (taste > 0 ? taste * 6 : taste * 8) - 1;
     score = Math.round(clamp(score, 3, 100)); S.hype = 0;
     const stars = score >= 86 ? 5 : score >= 71 ? 4 : score >= 55 ? 3 : score >= 38 ? 2 : 1;
     const turn = clamp(.55 + S.fans / (R.KEYS[Math.min(v.tier, 5)].fans) * .5, .55, 1);
@@ -172,7 +176,7 @@
     if (stars <= 2) S.ilham.push({ t: pick(S, ['marah', 'kawan', 'mimpi']), p: stars === 1 ? 3 : 2 });
     while (S.ilham.length > 8) S.ilham.shift();
     S.shows.push({ v: v.id, m: S.m, st: stars, sc: score, c: crowd, a: Math.floor(rnd(S) * 1e6) }); if (S.shows.length > 60) S.shows.shift();
-    return S.now = { k: 'result', v: v.id, score, stars, fans, crowd, pay: o.pay, spend, share, merch, net, en, md, com, won, ready, need, acc: perf.acc, idea: stars <= 2, ...E.afterGig(S, o, v, set, stars, score, perf) };
+    return S.now = { k: 'result', v: v.id, score, stars, fans, crowd, pay: o.pay, spend, share, merch, net, en, md, com, won, ready, need, acc: perf.acc, taste, idea: stars <= 2, ...E.afterGig(S, o, v, set, stars, score, perf) };
   };
   E.autoAcc = (S, set) => clamp(.54 + (E.ready(S, set) - NEED[S.tier]) / 180, .3, .64);
   E.NEED = NEED; E.SCALE = SCALE;

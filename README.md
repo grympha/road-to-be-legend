@@ -4,6 +4,9 @@ A band simulator set in Malaysia, in English and Malay. You are 21, with a guita
 
 - **Each month:** choose what to do in four weeks (work, practise, write, record, promote, lepak, family, rest) and accept gigs.
 - **On stage:** tap a pad when a guitar pick lands on it, and hold the long ones. A streak multiplies your points. Play a whole run of golden picks to fill Padu, then tap the stage. On a computer, use D, F, J, K or the arrow keys, and Enter for Padu. Esc pauses.
+- **Nine styles:** rock ballad, punk, indie, reggae, joget, irama rock, rock kapak, ska and metal, each with its own beat, instruments and crowd moves.
+- **Crowds with taste:** every venue has styles it loves and styles it is hard to win over with. You see them before you pick your songs.
+- **Your own chorus:** type one or two lines in Malay or English for any song you have written. You sing it, and the crowd sings it back. The words stay on the device: they are not part of the career save or the cloud save, and only a save code you copy yourself carries them.
 - **The rival:** Reza and Kipas Meja share a monthly top 10 with you, set a dare each month and sometimes share the bill.
 - **Endings:** nine, depending on how far you get and who is still beside you. After the good ones you can play on past 25: four world tours, a yearly awards night, and a farewell concert when you decide.
 - **Gig of the day:** one song and one crowd per date, the same for everyone. The last seven days stay open. Scores stay on the device.
@@ -15,12 +18,12 @@ No build step. Google sign-in, optional cloud saves and private feedback use the
 
 ## Files
 
-- `js/data.js` people, venues, songs, things to buy, on-stage surprises
+- `js/data.js` people, venues and their tastes, styles, songs, things to buy, on-stage surprises
 - `js/story.js` events, story and endings (every text is `[English, Malay]`)
 - `js/more.js` words and numbers for the rival, world tours, awards, tough crowds and the collection
 - `js/engine.js` the rules
 - `js/world.js` rules for the chart, the rival and life after 25
-- `js/book.js` the collection book and the gig of the day
+- `js/book.js` the collection book, the gig of the day and the player's own choruses
 - `js/music.js` composes and plays the music
 - `js/art.js` drawing tools, faces, the band room and gig posters
 - `js/people.js` bodies, clothes, hands and props
@@ -36,7 +39,9 @@ No build step. Google sign-in, optional cloud saves and private feedback use the
 
 All people, bands, venues, brands and songs are made up. Fonts: Dela Gothic One, Gochi Hand and Instrument Sans, under the SIL Open Font License (see `fonts/`).
 
-Tests: npm test checks career/collection/daily/settings round trips, guest/account isolation, feedback payload and cloud framing. The service worker caches local assets only; Google sign-in requires internet.
+New players choose Bahasa Melayu or English before the first screen.
+
+Tests: npm test checks typed choruses, venue tastes and the daily gig, and career/collection/daily/settings round trips, guest/account isolation, feedback payload and cloud framing. The service worker caches local assets only; Google sign-in requires internet.
 
 
 ### Optional usage analytics

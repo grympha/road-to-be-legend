@@ -93,8 +93,8 @@
   /* pose: vok git bass drum key idle sit floor walk wave. o: beat 0..1, e energy 0..1, mood, sing, move, fit,
      l and r (arms by name), lp and rp (props), turn, t (for small movements), talk, bust */
   A.body = (c, id, pose, o = {}, S) => {
-    const L = A.look(id, S), Bd = L.bld, F0 = A.fitOf(o.fit), s = SK[L.sk], b = o.beat || 0, e = o.e ?? .3, sw = Math.sin(b * TAU), up = Math.abs(Math.sin(b * Math.PI)), wild = id === 'shan' ? 1.7 : id === 'jerry' || id === 'daniel' ? .7 : 1, t = o.t || 0; L.skin = L.sk;
-    const mvn = o.move, seat = pose === 'drum' || pose === 'sit' || pose === 'floor', hop = seat ? 0 : -up * e * (mvn === 'jump' ? 24 : 6) * wild, lean = sw * .045 * e * wild + (o.lean || 0) + (mvn === 'lean' ? -.2 : mvn === 'bow' ? .22 : 0), leg = Bd.leg, W = Bd.w, T = 31 * Bd.t, LW = 9 + (W - 1) * 8, low = F0 ? 0 : L.low;
+    const L = A.look(id, S), Bd = L.bld, F0 = A.fitOf(o.fit), s = SK[L.sk], b = o.beat || 0, e = o.e ?? .3, sw = Math.sin(b * TAU), up = Math.abs(Math.sin(b * Math.PI * (o.move === 'skank' ? 2 : 1))), wild = id === 'shan' ? 1.7 : id === 'jerry' || id === 'daniel' ? .7 : 1, t = o.t || 0; L.skin = L.sk;
+    const mvn = o.move, seat = pose === 'drum' || pose === 'sit' || pose === 'floor', hop = seat ? 0 : -up * e * (mvn === 'jump' ? 24 : mvn === 'skank' ? 11 : 6) * wild, lean = sw * .045 * e * wild + (o.lean || 0) + (mvn === 'lean' ? -.2 : mvn === 'bow' ? .22 : 0), leg = Bd.leg, W = Bd.w, T = 31 * Bd.t, LW = 9 + (W - 1) * 8, low = F0 ? 0 : L.low;
     c.save(); c.scale(L.scale, L.scale); if (o.bust) c.translate(0, (leg - 40) + (Bd.t - 1) * 31 * .6);
     if (!seat && !o.bust) { ov(c, 0, 1.4, 15 * W + 3, 3.2); fill(c, 'rgba(23,20,58,.26)'); }
     const hipY = pose === 'drum' ? -30 : pose === 'sit' ? -25 : pose === 'floor' ? -9 : -leg + hop * .6, legK = o.pant || L.leg;
@@ -102,13 +102,13 @@
     if (pose === 'floor') { tube(c, [[-7, hipY + 1], [-20, -3], [-1, -1]], [LW + 1, LW, 6], legK); tube(c, [[7, hipY + 1], [20, -3], [1, 0]], [LW + 1, LW, 6], legK); shoe(c, -1, 1, 1, L); shoe(c, 1, 1, -1, L); }
     else if (seat) { const kx = pose === 'drum' ? 17 : 10.5, fx = pose === 'drum' ? 15 : 9.5; if (low === 'sarong' || low === 'skirt') { path(c, [mv(-13 * W, hipY - 3), [-kx - 6, hipY + 6], [-kx - 3, -5], [kx + 3, -5], [kx + 6, hipY + 6], [13 * W, hipY - 3]]); c.closePath(); both(c, legK, 1.5); if (low === 'sarong') check(c, legK, kx + 4, hipY, -5); } else [-1, 1].forEach(k => tube(c, [[k * 6, hipY], [k * kx, hipY + 5], [k * fx, -5]], [LW + 1.6, LW + .8, 6.6], legK)); [-1, 1].forEach(k => shoe(c, k * fx, -.4, k, L)); }
     else {
-      const st = pose === 'walk' ? 3 : pose === 'idle' || pose === 'wave' ? 5.4 : 10, k = sw * 2.5 * e, air = hop < -4 ? hop * .7 : 0, wk = pose === 'walk' ? Math.sin(b * TAU) : 0, lift = q => pose === 'walk' ? -Math.max(0, Math.cos(b * TAU) * q) * 5 : 0, fx = q => q * st + wk * q * 8, sh = o.shift || 0;
+      const st = pose === 'walk' ? 3 : pose === 'idle' || pose === 'wave' ? 5.4 : 10, k = sw * 2.5 * e, air = hop < -4 ? hop * .7 : 0, wk = pose === 'walk' ? Math.sin(b * TAU) : 0, lift = q => pose === 'walk' ? -Math.max(0, Math.cos(b * TAU) * q) * 5 : mvn === 'skank' ? -Math.max(0, sw * q) * 13 * e : 0, fx = q => q * st + wk * q * 8, sh = o.shift || 0;
       if (low === 'sarong' || low === 'skirt') { [-1, 1].forEach(q => { tube(c, [[q * 4, -14], [fx(q) * .8, -5 + lift(q)]], [6, 5], s); shoe(c, fx(q) * .8, -.6 + air + lift(q), q, L); }); path(c, [mv(-13 * W * (Bd.hip || 1), hipY - 2), [-13.5 * W * (Bd.hip || 1), -leg * .5, -11 * W + wk, -7], [0, -5, 11 * W + wk, -7], [13.5 * W * (Bd.hip || 1), -leg * .5, 13 * W * (Bd.hip || 1), hipY - 2]]); c.closePath(); both(c, legK, 1.5); if (low === 'sarong') check(c, legK, 13 * W, hipY, -7); else { path(c, [mv(2, hipY + 8), [5, -20, 3, -7]]); line(c, 'rgba(23,20,58,.4)', 1.2); } }
       else [-1, 1].forEach(q => { const f = [fx(q), -5 + air + lift(q)], kn = [q * (st * .62 + 2.4) + k * .4 + wk * q * 5 + sh, -leg * .5 + hop * .4 + lift(q)]; if (low === 'shorts') { tube(c, [[q * 5, hipY], kn, f], [LW * .7, LW * .66, 5], s); tube(c, [[q * 5, hipY], [kn[0], kn[1] - 1]], [LW + 1.4, LW + .6], legK); } else { tube(c, [[q * 4.9 * W, hipY], kn, f], [LW + 1.6, LW, 7], legK); c.beginPath(); c.moveTo(kn[0] - q * 2, kn[1] - 1); c.lineTo(kn[0] + q * 2.4, kn[1] + .6); line(c, 'rgba(255,255,255,.22)', .9); } shoe(c, f[0], f[1] + 4.4, q, L, wk * q * -.12); });
     }
     if (pose === 'walk') c.translate(0, -Math.abs(Math.sin(b * TAU)) * 1.4);
     c.translate(0, hipY); if (!seat || lean) c.rotate(lean);
-    const breath = 1 + Math.sin(t * 1.7 + leg) * .008, headY = -(T + 16) * breath + up * e * 1.5, headR = (o.tilt || 0) + sw * .08 * e * wild + (mvn === 'bang' ? Math.max(0, sw) * .42 : mvn === 'lean' ? -.2 : 0), hs = 1.04 * Bd.hd;
+    const breath = 1 + Math.sin(t * 1.7 + leg) * .008, headY = -(T + 16) * breath + up * e * 1.5, headR = (o.tilt || 0) + sw * .08 * e * wild + (mvn === 'bang' ? Math.max(0, sw) * .42 : mvn === 'skank' ? sw * .1 : mvn === 'lean' ? -.2 : 0), hs = 1.04 * Bd.hd;
     at(c, 0, headY, hs, () => A.head(c, L, { part: 'back' }), headR);
     if (o.case) { rr(c, 6, -T - 18, 11, 52, 5); both(c, '#26203f', 1.5); }
     /* ---- torso ---- */

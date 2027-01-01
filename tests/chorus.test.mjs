@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const mem=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),keys:()=>[...m.keys()]}};
+globalThis.RTLStorage=mem();globalThis.setInterval=()=>({unref(){}});
+for(const f of ['data','story','more','engine','world','book','music'])await import('../js/'+f+'.js');
+const {pack}=await import('../game-adapter.js');
+const K='road-to-be-legend',R=globalThis.R,store=globalThis.RTLStorage;
+test('a typed chorus stays on the device and out of the cloud save',async()=>{const S=R.E.create({name:'QA',band:'QA band',focus:'voc',seed:123}),s=R.E.write(S,{il:-1,genre:'kapak',title:'Uji'});R.B.setOwn(s,['Kami takkan pulang','Turn it up again']);store.setItem(K,JSON.stringify(S));assert.deepEqual(R.B.own(s),['Kami takkan pulang','Turn it up again']);assert(store.keys().includes(K+'-chorus'));const b=await pack(store);assert(!b.text.includes('takkan'));assert(!store.getItem(K).includes('takkan'))});
+test('a typed chorus is cleaned before it is kept',()=>{const s={id:1,seed:55};R.B.setOwn(s,['<img src=x onerror=alert(1)>\u202e\u0000','😀']);assert(!/[<>=()\u202e\u0000]/.test(R.B.own(s).join('')));R.B.setOwn(s,['la '.repeat(30)]);assert.equal(R.B.own(s),undefined);R.B.setOwn(s,null);assert.equal(R.B.own(s),undefined)});
+test('styles and venue tastes agree with each other',()=>{for(const v of R.VENUES){assert(R.TASTE[v.id],v.id);for(const g of R.E.tastes(v).flat())assert(R.GENRES[g],v.id+' '+g)}for(const g of Object.keys(R.GENRES))for(const full of [0,1])assert(R.M.compose(77,g,{full,th:'malam'}).ev.every(e=>Number.isFinite(e.s)))});
+test('the gig of the day keeps its first six styles until 4 January 2027',()=>{const old=Object.keys(R.GENRES).slice(0,6);for(let d=1;d<=31;d++)assert(old.includes(R.B.day('2026-12-'+String(d).padStart(2,'0')).song.g));assert(R.B.day('2027-01-03').song.g)});

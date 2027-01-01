@@ -78,6 +78,24 @@
     reggae: { n: ['Beach reggae', 'Reggae pantai'], d: ['Lazy beat, big bass, everyone sways', 'Rentak santai, bass besar, semua bergoyang'], fit: { cinta: 6, rumah: 4, kawan: 10, marah: 2, mimpi: 1, malam: 5 } },
     joget: { n: ['Electric joget', 'Joget elektrik'], d: ['Nobody can sit down. Not even the aunties', 'Tak ada siapa boleh duduk. Mak cik pun bangun'], fit: { cinta: 8, rumah: 6, kawan: 7, marah: -5, mimpi: -2, malam: 4 } },
     irama: { n: ['Irama rock', 'Rock irama'], d: ['Kompang, gongs and a loud amp', 'Kompang, gong dan amp kuat'], fit: { cinta: 0, rumah: 11, kawan: 5, marah: 3, mimpi: 7, malam: -3 } },
+    kapak: { n: ['Rock kapak', 'Rock kapak'], d: ['Long hair, twin guitars, one very high note', 'Rambut panjang, dua gitar, satu nota yang sangat tinggi'], fit: { cinta: 11, rumah: 4, kawan: 1, marah: 5, mimpi: 6, malam: -4 } },
+    ska: { n: ['Brass ska', 'Ska tiup'], d: ['Chopped guitar, loud trumpets, knees up', 'Gitar cincang, trompet kuat, lutut naik'], fit: { cinta: 1, rumah: -3, kawan: 11, marah: 3, mimpi: -1, malam: 8 } },
+    metal: { n: ['Heavy metal', 'Metal berat'], d: ['Two feet on the kick drum, hair everywhere', 'Dua kaki atas dram kick, rambut merata'], fit: { cinta: -6, rumah: -5, kawan: 3, marah: 12, mimpi: 8, malam: 6 } },
+  };
+
+  /* what each crowd came to hear: styles they love | styles that leave them cold */
+  R.TASTE = {
+    kenduri: 'joget balada|metal punk', mamak: 'kapak reggae|indie', pasar: 'kapak joget|indie', kafe: 'indie balada|metal punk', futsal: 'punk ska|balada',
+    key1: 'kapak irama|metal', uni: 'ska indie|irama', lorong: 'indie reggae|metal', bising: 'punk metal|balada joget', pantai: 'reggae ska|metal',
+    kuching: 'irama reggae|punk', key2: 'kapak metal|reggae', gemilang: 'balada irama|punk', merdeka: 'irama joget|indie', jb: 'kapak metal|reggae',
+    kk: 'reggae indie|metal', kabus: 'indie ska|joget', key3: 'kapak balada|ska', sg: 'indie ska|irama', jkt: 'kapak metal|reggae',
+    bkk: 'reggae ska|balada', mnl: 'balada kapak|metal', key4: 'irama reggae|indie', tokyo: 'punk ska|reggae', melb: 'indie ska|metal',
+    berlin: 'metal punk|balada', london: 'ska punk|joget', key5: 'irama metal|reggae', pulang: 'irama joget balada kapak|', seoul: 'balada indie|metal',
+    busan: 'reggae joget|metal', taipei: 'indie balada|punk', hanoi: 'irama balada|ska', saigon: 'joget ska|indie', osaka: 'punk metal|balada',
+    paris: 'indie irama|kapak', amsterdam: 'reggae indie|kapak', praha: 'metal irama|reggae', oslo: 'metal kapak|joget', lisbon: 'balada reggae|metal',
+    roma: 'kapak balada|ska', toronto: 'indie punk|irama', chicago: 'kapak ska|reggae', newyork: 'punk irama|balada', mexico: 'ska joget|indie',
+    bogota: 'joget reggae|punk', saopaulo: 'metal joget|indie', dubai: 'irama balada|punk', mumbai: 'joget kapak|reggae', istanbul: 'irama kapak|ska',
+    cairo: 'irama balada|metal', nairobi: 'reggae joget|metal', capetown: 'reggae ska|kapak'
   };
 
   /* ---------- What to do with a week ---------- */
