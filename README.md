@@ -35,7 +35,8 @@ No build step. Google sign-in, optional cloud saves and private feedback use the
 - `js/gig.js` the playable songs
 - `js/extra.js` the screens for all of the above
 - `js/ui.js` the screens
-- `sw.js` offline play; raise the number in `CACHE` whenever a file changes
+- `js/update.js` looks for a new version, the update button and the popup
+- `sw.js` offline play. Whenever a file changes, raise `V` here and `VER` in `js/update.js` to the same number, and say what is new in `NEWS` (English, then Malay): players see it in the popup
 
 All people, bands, venues, brands and songs are made up. Fonts: Dela Gothic One, Gochi Hand and Instrument Sans, under the SIL Open Font License (see `fonts/`).
 

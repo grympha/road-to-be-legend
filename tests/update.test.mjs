@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const text=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+test('the page and the offline worker carry the same version, and the popup has words in both languages',()=>{const sw=text('sw.js'),v=+sw.match(/const V = (\d+)/)[1];assert.equal(v,+text('js/update.js').match(/R\.VER = (\d+)/)[1]);const news=sw.match(/const NEWS = \[(.*)\];/)[1].match(/'[^']+'/g);assert.equal(news.length,2);assert(sw.includes("'js/update.js'"));assert(text('index.html').includes('src="js/update.js"'))});

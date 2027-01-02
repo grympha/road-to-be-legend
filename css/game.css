@@ -349,3 +349,8 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 @media (max-width: 340px) { #tabs button { letter-spacing: -.02em; padding-left: 0; padding-right: 0; } }
 /* room for the ring round a picked choice under its heading */
 #panel > div > h3 + .pick, #panel > div > h3 + .swatch, #panel > div > div > h3 + .swatch { margin-top: 7px; }
+/* the update button shares a row with the support link */
+.rtl-account-links.has-up .rtl-support-link { grid-column: auto; }
+.rtl-account-links .upd { line-height: 1.2; padding: 6px 8px; } .upd small { display: block; font-size: 13px; font-weight: 500; }
+.rtl-account-links .upd:disabled { opacity: 1; }
+#app[data-k] .upd[data-up=ready], #sheet .upd[data-up=ready] { background: var(--yel); color: var(--ink); border-color: var(--ink); }
