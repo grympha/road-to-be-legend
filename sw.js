@@ -1,12 +1,12 @@
 /* Keeps the whole game on the device so it plays with no internet.
    After changing any file, raise V here and VER in js/update.js (the same number), and say what is new in NEWS. */
-const V = 19, NAME = 'road-to-be-legend-', CACHE = NAME + V;
+const V = 20, NAME = 'road-to-be-legend-', CACHE = NAME + V;
 /* what the update popup says about this version: English, then Malay */
-const NEWS = ['Writing and recording fixed: pick your song on the first evening, see it grow, and go through the week day by day.', 'Tulis lagu dan rakam dah dibaiki: pilih lagu pada malam pertama, tengok ia siap, dan lalui minggu hari demi hari.'];
+const NEWS = ['A new look for everyone: faces, hair, hands and clothes, in the band room, gigs and stories.', 'Rupa baru untuk semua orang: muka, rambut, tangan dan baju, di bilik band, gig dan cerita.'];
 /* versions before this one can't show the popup, so their pages are moved over without asking */
 const POPUP = 14;
 /* the 3D and sound files are big, so they are kept as they are first used. Raise this number when one of them changes */
-const BIG = 'road-to-be-legend-3d-1';
+const BIG = 'road-to-be-legend-3d-2';
 const FILES = ['./', 'index.html','analytics.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'css/game.css',
   'js/data.js', 'js/story.js', 'js/more.js', 'js/engine.js', 'js/world.js', 'js/book.js', 'js/music.js', 'js/art.js', 'js/people.js', 'js/light.js', 'js/places.js', 'js/scenes.js', 'js/live.js', 'js/card.js', 'js/r3.js', 'js/s3.js', 'js/gig.js', 'js/extra.js', 'js/update.js', 'js/ui.js',
   'fonts/dela-gothic-one.woff2', 'fonts/gochi-hand.woff2', 'fonts/instrument-sans-500.woff2', 'fonts/instrument-sans-700.woff2',

@@ -2,7 +2,7 @@
    while it is open. Tells the player with a popup, only on the front page or the weekly plan, and never reloads by itself.
    VER is the same number as V in sw.js: raise both whenever a file changes. */
 ((R) => {
-  R.VER = 19;
+  R.VER = 20;
   R.updates = U => {
     const { L, esc, openSheet, closeSheet, safe, save, toast } = U, doc = document, nav = globalThis.navigator, KEY = 'rtl-updated-from', sw = nav.serviceWorker;
     const can = !!sw && location.protocol === 'https:' && /github\.io$/.test(location.hostname);

@@ -12,7 +12,7 @@
 
   /* ---------- files ---------- */
   const AGAIN = 9000, /* a file that didn't come is asked for again after this */ got = {}, BASE = '3d/'; F.bytes = 0;
-  const script = n => got[n] ||= new Promise((ok, no) => { const s = doc.createElement('script'); s.src = BASE + n + '.js'; s.onload = () => { s.remove?.(); ok(n); }; s.onerror = () => { s.remove?.(); setTimeout(() => { delete got[n]; }, AGAIN); no(new Error(n)); }; doc.head.appendChild(s); });
+  const script = n => got[n] ||= new Promise((ok, no) => { const s = doc.createElement('script'); /* people with the new faces have a folder of their own, so a page that still runs an older version never gets them */ s.src = BASE + (n.startsWith('q_') ? 'v2/' : '') + n + '.js'; s.onload = () => { s.remove?.(); ok(n); }; s.onerror = () => { s.remove?.(); setTimeout(() => { delete got[n]; }, AGAIN); no(new Error(n)); }; doc.head.appendChild(s); });
   const idle = () => new Promise(ok => setTimeout(ok, 0));
   const unpack = m => { const s = atob(m.z), n = s.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = s.charCodeAt(i); m.z = null; return globalThis.fflate.inflateSync(a, { out: new Uint8Array(m.size) }); };
   const dec = (raw, o, n, s, by, out) => { for (let c = 0; c < s; c++) { let v = 0; const q = o + c * by * n; if (by === 1) for (let i = 0; i < n; i++) { v = (v + raw[q + i]) & 255; out[i * s + c] = v; } else for (let i = 0; i < n; i++) { let d = raw[q + i] | raw[q + n + i] << 8; if (by === 3) d |= raw[q + 2 * n + i] << 16; d = (d >>> 1) ^ -(d & 1); v += d; if (by === 2) v = v << 16 >> 16; out[i * s + c] = v; } } return o + n * s * by; };
