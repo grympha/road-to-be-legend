@@ -8,7 +8,8 @@
   const LIVING = [0, 1040, 1160, 2200, 11000, 38000]; /* a month of food, petrol and rent. A quarter goes out every week */
   /* a turn is one week of seven days. An evening after work is 1 part, a free day is 2. The day job pays for each weekday */
   const WAGE = [0, 60, 62, 68, 90, 130], BUSK = [0, 20, 26, 40, 70, 120], K = .045, WEEK = 7;
-  const SONG = 15, TAKE = 8; /* parts of work in one new song, and in one recording */
+  const SONG = 5, TAKE = 2; /* evenings in one new song, and in one recording. A free day counts as two */
+  const REL = .6; /* songs come faster than they used to, so each one teaches a little less and brings fewer new fans */
   const NEED = [0, 25, 43, 61, 76, 87, 60, 89]; /* how ready the band should be, by level */
   Object.assign(R, { clamp, END });
 
@@ -34,7 +35,7 @@
     v: 1, seed: (o.seed ?? Math.floor(Math.random() * 4e9)) >>> 0, name: o.name || 'Adi', band: o.band || 'Lif Rosak', look: o.look || { skin: 1, hair: 0, top: 0 }, focus: o.focus || 'voc',
     m: 0, wk: -1, tier: 1, tm: 0, rm: 420, en: 82, fam: 62, fans: 0, tight: 8, love: 0, hype: 0,
     voc: o.focus === 'voc' ? 50 : 38, lirik: o.focus === 'lirik' ? 26 : 10, members: [], songs: [], ilham: o.focus === 'mimpi' ? [{ t: 'mimpi', p: 2 }, { t: 'rumah', p: 2 }] : [{ t: 'mimpi', p: 1 }],
-    gear: {}, share: 1, fl: {}, seen: {}, said: {}, queue: [], wv: 1, w: 0, plan: Array(WEEK).fill(null), work: [1, 1, 1, 1, 1], gs: {}, gd: { b: 'cek', a: 'fan' }, wip: 0, take: 0, wl: [], wi: [], pay: 0, mc: {}, mev: 0, mb: { live: 0, pay: 0 }, last: null, offers: [], shows: [], gigs: 0, sick: 0, keyWait: 0, log: [], now: { k: 'intro', i: 0 }, sid: 1, stat: { best: 0, stars: 0, earned: 0, down: 0 }, uid: Math.floor(Math.random() * 1e9),
+    gear: {}, share: 1, fl: {}, seen: {}, said: {}, queue: [], wv: 2, draft: null, rec: null, run: 0, w: 0, plan: Array(WEEK).fill(null), work: [1, 1, 1, 1, 1], gs: {}, gd: { b: 'cek', a: 'fan' }, wip: 0, take: 0, wl: [], wi: [], pay: 0, mc: {}, mev: 0, mb: { live: 0, pay: 0 }, last: null, offers: [], shows: [], gigs: 0, sick: 0, keyWait: 0, log: [], now: { k: 'intro', i: 0 }, sid: 1, stat: { best: 0, stars: 0, earned: 0, down: 0 }, uid: Math.floor(Math.random() * 1e9),
   });
 
   E.join = (S, id) => {
@@ -90,25 +91,34 @@
 
   /* ---------- songs ---------- */
   E.titles = (S, t) => R.THEMES[t].titles.filter(x => !S.songs.some(s => s.t === x));
-  E.write = (S, { il = -1, genre, title }) => {
+  /* the first evening: pick what it is about and how it sounds. The song itself comes when the work is done */
+  E.start = (S, { il = -1, genre, title }) => {
     const idea = il >= 0 ? S.ilham.splice(il, 1)[0] : { t: pick(S, Object.keys(R.THEMES)), p: 0 };
-    const fit = R.GENRES[genre].fit[idea.t];
-    let q = 9 + S.lirik * .5 + skill(S) * .18 + [0, 5, 10, 16][idea.p] + fit * .85 + range(S, -5, 6) + S.tight * .06 + (perk(S, 'roots') ? 5 : 0);
+    const t = (title || '').trim() || pick(S, E.titles(S, idea.t).length ? E.titles(S, idea.t) : R.THEMES[idea.t].titles);
+    S.draft = { t: t.slice(0, 30), th: idea.t, p: idea.p, g: genre }; const i = S.now.i;
+    return S.wip >= SONG ? finish(S, i) : dayDone(S, i);
+  };
+  const finish = (S, i) => { const s = compose(S, S.draft); S.wip = Math.max(0, S.wip - SONG); S.draft = null; return S.now = { k: 'wrote', id: s.id, i }; };
+  const compose = (S, o) => {
+    const fit = R.GENRES[o.g].fit[o.th];
+    let q = 9 + S.lirik * .5 + skill(S) * .18 + [0, 5, 10, 16][o.p] + fit * .85 + range(S, -5, 6) + S.tight * .06 + (perk(S, 'roots') ? 5 : 0);
     q = Math.round(clamp(q, 12, 99));
-    const t = (title || '').trim() || pick(S, E.titles(S, idea.t).length ? E.titles(S, idea.t) : R.THEMES[idea.t].titles) ;
-    const s = { id: S.sid++, t: t.slice(0, 30), th: idea.t, g: genre, q, fit, p: 12, rel: null, seed: Math.floor(rnd(S) * 1e9), n: 0 };
+    const s = { id: S.sid++, t: o.t, th: o.th, g: o.g, q, fit, p: 12, rel: null, seed: Math.floor(rnd(S) * 1e9), n: 0 };
     S.songs.push(s); if (S.mst) S.mst.q = Math.max(S.mst.q, q);
-    S.lirik = clamp(S.lirik + (S.lirik < 40 ? 3.4 : S.lirik < 65 ? 2.5 : 1.4) + (S.focus === 'lirik' ? .8 : 0));
+    S.lirik = clamp(S.lirik + REL * ((S.lirik < 40 ? 3.4 : S.lirik < 65 ? 2.5 : 1.4) + (S.focus === 'lirik' ? .8 : 0)));
     return s;
   };
   E.recCost = S => cost(S, Math.round([0, 320, 650, 2600, 11000, 32000][T(S)] * (perk(S, 'produce') ? .5 : 1)));
-  E.record = (S, id) => {
-    const s = S.songs.find(x => x.id === id), c = E.recCost(S);
-    S.rm -= c; s.rel = S.m; if (perk(S, 'produce')) s.q = clamp(s.q + 4, 0, 99); s.p = clamp(s.p + 12);
+  E.unrel = S => S.songs.filter(s => s.rel == null);
+  /* the first evening in the studio: pick the song and pay. It goes out when the last take is done */
+  E.book = (S, id) => { const c = E.recCost(S), i = S.now.i; S.rm -= c; S.rec = { id, c }; return S.take >= TAKE ? release(S, i) : dayDone(S, i); };
+  const release = (S, i) => {
+    const { id, c } = S.rec, s = S.songs.find(x => x.id === id); S.rec = null; S.take = 0;
+    s.rel = S.m; if (perk(S, 'produce')) s.q = clamp(s.q + 4, 0, 99); s.p = clamp(s.p + 12);
     const luck = range(S, .7, 1.35) * (rnd(S) < .07 ? 2.4 : 1);
-    const gain = grow(S, Math.round((REACH[T(S)] * 1.15 + base(S) * .1) * (s.q / 58) ** 2 * luck * (S.gear.video ? 1.4 : 1)));
+    const gain = grow(S, Math.round(REL * (REACH[T(S)] * 1.15 + base(S) * .1) * (s.q / 58) ** 2 * luck * (S.gear.video ? 1.4 : 1)));
     s.buzz = gain * .55; S.fans += gain; E.heat(S, s, luck);
-    return { song: s, cost: c, gain, luck };
+    return S.now = { k: 'recorded', id, cost: c, gain, luck, i };
   };
 
   /* ---------- gigs ---------- */
@@ -254,14 +264,19 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
   const diff = (S, a) => { const b = snap(S), o = {}; for (const k in b) o[k] = b[k] - a[k]; return o; };
   E.startMonth = S => { S.w = 0; S.mc = {}; S.mev = 0; S.mb = { live: 0, pay: 0 }; S.start = snap(S); S.mst = { g: 0, b: 0, str: 0, q: 0 }; offers(S); E.dare(S); E.startWeek(S); };
   E.startWeek = S => {
-    S.plan = Array(WEEK).fill(null); S.gs = {}; S.wk = -1; S.wl = []; S.wi = []; S.pay = 0; S.ws = snap(S); S.queue = [];
+    S.plan = Array(WEEK).fill(null); S.run = 0; S.gs = {}; S.wk = -1; S.wl = []; S.wi = []; S.pay = 0; S.ws = snap(S); S.queue = [];
     for (const o of S.offers) if (o.on && o.wk === S.w) { S.plan[o.d] = 'gig'; slot(S, o.d); }
     if (S.ill > 0) S.plan = S.plan.map(a => a || 'rehat'); S.now = { k: 'plan' };
   };
-  /* not today: the next sitting in the studio asks again */
-  E.skipRec = S => { S.take = TAKE; S.now = { k: 'week', mid: 1 }; };
-  E.canRec = S => S.songs.some(s => s.rel == null) || S.plan.includes('tulis');
-  E.repeat = S => { if (!S.last) return; S.last.forEach((a, i) => { if (S.plan[i] !== 'gig') S.plan[i] = a; }); if (!E.canRec(S)) S.plan = S.plan.map(a => a === 'rakam' ? 'latih' : a); };
+  /* not today: the evening turns into a practice */
+  E.skipRec = S => { const i = S.now.i, r = S.wl[S.wl.length - 1]; S.take = 0; S.en = clamp(S.en + 6 * K * (r.job ? 1 : 2)); act(S, 'latih', r.job ? 1 : 2); r.a = 'latih'; return dayDone(S, i); };
+  /* why Record can't be used on day d: '' when it can, 'song' with nothing finished to record, 'money' when the studio costs too much */
+  E.recNo = (S, d = WEEK) => {
+    if (S.rec) return ''; let w = S.wip, pay = 0, song = !!E.unrel(S).length;
+    for (let i = 0; i < d; i++) { if (S.plan[i] === 'tulis') w += E.parts(S, i); if (i < 5 && S.work[i] && i > S.wk) pay += WAGE[T(S)]; }
+    return !song && w < SONG ? 'song' : S.rm + pay < E.recCost(S) ? 'money' : '';
+  };
+  E.repeat = S => { if (!S.last) return; S.last.forEach((a, i) => { if (S.plan[i] !== 'gig') S.plan[i] = a; }); };
   E.go = S => {
     S.plan = S.plan.map(a => a || 'rehat'); S.last = S.plan.map((a, i) => a === 'gig' ? S.last?.[i] || 'latih' : a);
     /* something happens in about one week out of three, and never more than twice a month */
@@ -270,6 +285,8 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
     S.queue.push(['wend']); S.now = { k: 'go' }; return E.next(S);
   };
 
+  /* one day is over: what it did */
+  const dayDone = (S, d) => S.now = { k: 'day', i: d, d: diff(S, S.ds), il: S.wi.slice(S.ds.n) };
   /* move on to the next thing; returns S.now */
   E.next = S => {
     const n = S.now;
@@ -285,12 +302,12 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
     if (S.fl.solo) return E.finish(S, 'solo');
     const q = S.queue.shift(); if (!q) { E.startMonth(S); return S.now; }
     if (q[0] === 'day') {
-      const d = q[1], a = S.plan[d]; S.wk = d; const sick = S.ill > 0, on = d < 5 && S.work[d] && !sick; if (on) { S.rm += WAGE[T(S)]; S.pay += WAGE[T(S)]; S.stat.earned += WAGE[T(S)]; S.en = clamp(S.en - .8); S.stat.shift = (S.stat.shift || 0) + 1; }
+      const d = q[1], a = S.plan[d]; S.wk = d; S.ds = { ...snap(S), n: S.wi.length }; const sick = S.ill > 0, on = d < 5 && S.work[d] && !sick; if (on) { S.rm += WAGE[T(S)]; S.pay += WAGE[T(S)]; S.stat.earned += WAGE[T(S)]; S.en = clamp(S.en - .8); S.stat.shift = (S.stat.shift || 0) + 1; }
       if (a === 'gig') { before(S, d); row(S, d, { gig: E.gigOn(S, d).v, b: S.gb }); S.mc.gig = (S.mc.gig || 0) + 1; return S.now = { k: 'gig', i: d, o: E.gigOn(S, d) }; }
-      const n = on ? 1 : 2, x = sick ? 'rehat' : a === 'rakam' && !S.songs.some(s => s.rel == null) ? 'latih' : a; act(S, x, n); row(S, d, { a: x, job: on ? 1 : 0, ill: sick ? 1 : 0 });
-      if (x === 'tulis' && S.wip >= SONG) { S.wip -= SONG; return S.now = { k: 'write', i: d }; }
-      if (x === 'rakam' && S.take >= TAKE) { S.take = 0; return S.now = { k: 'record', i: d }; }
-      return E.next(S);
+      const why = a === 'rakam' && !sick && !S.rec ? E.unrel(S).length ? S.rm < E.recCost(S) ? 'money' : '' : 'song' : '', n = on ? 1 : 2, x = sick ? 'rehat' : why ? 'latih' : a; act(S, x, n); row(S, d, { a: x, job: on ? 1 : 0, ill: sick ? 1 : 0, ...(why ? { no: why } : {}) });
+      if (x === 'tulis') { if (!S.draft) return S.now = { k: 'write', i: d }; if (S.wip >= SONG) return finish(S, d); }
+      if (x === 'rakam') { if (!S.rec) return S.now = { k: 'record', i: d }; if (S.take >= TAKE) return release(S, d); }
+      return dayDone(S, d);
     }
     if (q[0] === 'aft') { afterShow(S, q[1]); return E.next(S); }
     if (q[0] === 'ev') { const e = chooseEvent(S); if (!e) return E.next(S); S.seen[e.id] = S.m; S.mev++; const low = e.low ? S.members.reduce((a, m) => m.mood < a.mood ? m : a) : null; return S.now = { k: 'event', id: e.id, vars: E.vars(S, low) }; }
@@ -376,7 +393,9 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
   E.buy = (S, id) => { const g = R.GEAR[id]; if (S.gear[id] || T(S) < g.tier || g.era && !S.era || S.rm < g.rm) return false; S.rm -= g.rm; S.gear[id] = 1; return true; };
 
   /* anything a save might be missing */
-  E.fix = S => { if (!S || S.v !== 1 || !S.now || !Array.isArray(S.members)) return null; S.said ||= {}; S.queue ||= []; S.did ||= []; S.gone ||= []; S.gear ||= {}; S.stat ||= { best: 0, stars: 0, earned: 0, down: 0 }; S.uid ||= Math.floor(Math.random() * 1e9); if (!S.wv) toWeeks(S); E.rival(S); return S; };
+  E.fix = S => { if (!S || S.v !== 1 || !S.now || !Array.isArray(S.members)) return null; S.said ||= {}; S.queue ||= []; S.did ||= []; S.gone ||= []; S.gear ||= {}; S.stat ||= { best: 0, stars: 0, earned: 0, down: 0 }; S.uid ||= Math.floor(Math.random() * 1e9); if (!S.wv) toWeeks(S); if (S.wv === 1) toEvenings(S); E.rival(S); return S; };
+  /* a career from when a song took fifteen parts and a recording eight: work already done counts for as much of the song as before, rounded up */
+  const toEvenings = S => { const k = S.now.k; S.wv = 2; S.run = 0; S.draft = S.rec = null; S.wip = k === 'write' ? SONG : clamp(Math.ceil((S.wip || 0) * SONG / 15), 0, SONG - 1); S.take = k === 'record' ? TAKE : S.take >= 4 ? 1 : 0; S.wl ||= []; S.wi ||= []; if (k === 'write' || k === 'record') { S.ds = { ...snap(S), n: S.wi.length }; if (!S.wl.length) S.wl.push({ d: S.now.i ?? 5, a: k === 'write' ? 'tulis' : 'rakam', job: 0, ill: 0 }); } };
   /* a career from before the seven-day week: the month it was in carries on, at the same week, with the same bookings */
   const toWeeks = S => {
     const old = Array.isArray(S.last) ? S.last.filter(a => a && R.ACTS[a]) : [], k = S.now.k, mid = k !== 'plan' && (S.queue || []).some(q => q[0] === 'act' || q[0] === 'end'); S.wv = 1;

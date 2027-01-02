@@ -116,8 +116,8 @@
   /* n is the name, s a short one for a narrow box */
   R.ACTS = {
     latih: { n: ['Practise', 'Berlatih'], s: ['Practise', 'Latih'], d: ['Book the studio. The band gets tighter, and everybody gets better.', 'Sewa studio. Band makin padu, dan semua makin handal.'] },
-    tulis: { n: ['Write', 'Tulis lagu'], s: ['Write', 'Tulis'], d: ['Turn something that happened into a song. It takes a few sittings.', 'Jadikan apa yang berlaku sebuah lagu. Ambil beberapa kali duduk.'] },
-    rakam: { n: ['Record', 'Rakam'], s: ['Record', 'Rakam'], d: ['Record a song and release it. You pay the studio when it’s done.', 'Rakam lagu dan lancarkan. Studio dibayar bila siap.'] },
+    tulis: { n: ['Write', 'Tulis lagu'], s: ['Write', 'Tulis'], d: ['Turn something that happened into a song. One song takes five evenings. A day off counts as two.', 'Jadikan apa yang berlaku sebuah lagu. Satu lagu ambil lima malam. Hari cuti kira dua.'] },
+    rakam: { n: ['Record', 'Rakam'], s: ['Record', 'Rakam'], d: ['Record a song and release it. It takes two evenings, and you pay on the first.', 'Rakam lagu dan lancarkan. Ambil dua malam, bayar pada malam pertama.'] },
     promo: { n: ['Promote', 'Promosi'], s: ['Promote', 'Promosi'], d: ['Stick posters and post clips. New fans.', 'Tampal poster dan post klip. Peminat baru.'] },
     busk: { n: ['Busk', 'Busking'], s: ['Busk', 'Busking'], d: ['Play on the street. Small change, better singing, a few new fans.', 'Main tepi jalan. Duit kecil, suara makin bagus, sikit peminat baru.'] },
     lepak: { n: ['Lepak', 'Lepak'], s: ['Lepak', 'Lepak'], d: ['Mamak with the band. Moods go up.', 'Mamak dengan band. Mood naik.'] },
