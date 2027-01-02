@@ -1,6 +1,6 @@
 /* Keeps the whole game on the device so it plays with no internet.
    After changing any file, raise V here and VER in js/update.js (the same number), and say what is new in NEWS. */
-const V = 17, NAME = 'road-to-be-legend-', CACHE = NAME + V;
+const V = 18, NAME = 'road-to-be-legend-', CACHE = NAME + V;
 /* what the update popup says about this version: English, then Malay */
 const NEWS = ['Writing and recording fixed: pick your song on the first evening, see it grow, and go through the week day by day.', 'Tulis lagu dan rakam dah dibaiki: pilih lagu pada malam pertama, tengok ia siap, dan lalui minggu hari demi hari.'];
 /* versions before this one can't show the popup, so their pages are moved over without asking */
