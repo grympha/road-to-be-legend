@@ -1,8 +1,8 @@
 /* Keeps the whole game on the device so it plays with no internet.
    After changing any file, raise V here and VER in js/update.js (the same number), and say what is new in NEWS. */
-const V = 14, NAME = 'road-to-be-legend-', CACHE = NAME + V;
+const V = 15, NAME = 'road-to-be-legend-', CACHE = NAME + V;
 /* what the update popup says about this version: English, then Malay */
-const NEWS = ['New: the game tells you when there is an update, and the front page has an update button.', 'Baru: game beritahu kau bila ada kemas kini, dan muka depan ada butang kemas kini.'];
+const NEWS = ['Small changes: the update button is easier to read.', 'Perubahan kecil: butang kemas kini lebih mudah dibaca.'];
 /* versions before this one can't show the popup, so their pages are moved over without asking */
 const POPUP = 14;
 /* the 3D and sound files are big, so they are kept as they are first used. Raise this number when one of them changes */

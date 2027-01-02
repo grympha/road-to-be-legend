@@ -2,7 +2,7 @@
    while it is open. Tells the player with a popup, only on the front page or the weekly plan, and never reloads by itself.
    VER is the same number as V in sw.js: raise both whenever a file changes. */
 ((R) => {
-  R.VER = 14;
+  R.VER = 15;
   R.updates = U => {
     const { L, esc, openSheet, closeSheet, safe, save, toast } = U, doc = document, nav = globalThis.navigator, KEY = 'rtl-updated-from', sw = nav.serviceWorker;
     const can = !!sw && location.protocol === 'https:' && /github\.io$/.test(location.hostname);
@@ -37,7 +37,7 @@
       if (by) to('look');
       try { await Promise.race([reg.update(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 15000))]); } catch { if (by || st === 'look') to('off'); return; }
       if (reg.waiting && had) return ready(reg.waiting); if (reg.installing && had) return track(reg.installing);
-      if (by || st === 'idle') to('newest');
+      to(by ? 'newest' : 'idle');
     })().finally(() => { busy = null; });
     const reload = () => { try { sessionStorage.setItem(KEY, R.VER); } catch { } location.reload(); };
     const X = {
