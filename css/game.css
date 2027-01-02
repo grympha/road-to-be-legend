@@ -334,7 +334,7 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 .set .yes { color: #0a5a46; } .set .no { color: #9c1420; }
 .set button[aria-pressed=true] .yes { color: #8ff0c4; } .set button[aria-pressed=true] .no { color: #ffb3a6; }
 @media (min-width: 900px), (orientation: landscape) and (min-width: 640px) { #app[data-k=ask] { grid-template: "scene panel" minmax(0, 1fr) / minmax(0, 1fr) clamp(330px, 42vw, 520px); } #app[data-k=ask] #panel { justify-content: safe center; } }
-@media (hover: hover) { button:hover:not(:disabled):not([aria-pressed=true]):not(.poster):not(.ad) { background: var(--ink); color: #fff; } #tabs button:hover:not([aria-selected=true]) { background: var(--night); } #tabs button[aria-selected=true]:hover { background: var(--yel); color: var(--ink); } .poster:hover, .ad:hover { transform: translateY(-2px); } }
+@media (hover: hover) { button:hover:not(:disabled):not([aria-pressed=true]):not(.poster):not(.ad):not(.sel) { background: var(--ink); color: #fff; } #tabs button:hover:not([aria-selected=true]) { background: var(--night); } #tabs button[aria-selected=true]:hover { background: var(--yel); color: var(--ink); } .poster:hover, .ad:hover { transform: translateY(-2px); } }
 
 /* Compact account and feedback controls; no game-wide status banner. */
 .rtl-account-links{margin-top:4px}.rtl-account-links button{font-size:14px;min-height:44px;text-align:center;overflow-wrap:anywhere}.rtl-cloud-status{font-size:13px;line-height:1.4;margin:0;color:var(--ink);overflow-wrap:anywhere}.rtl-cloud-status[data-tone=warning]{color:#a51d2a}.rtl-cloud-status[data-tone=success]{color:#0f6250}
@@ -347,3 +347,5 @@ input[type=range] { width: 100%; accent-color: var(--red); min-height: 36px; }
 /* The title is dark, so the account line needs light text there. */
 #app[data-k=title] .rtl-cloud-status{color:#cfc9ee}#app[data-k=title] .rtl-cloud-status[data-tone=warning]{color:#ffc2c8}#app[data-k=title] .rtl-cloud-status[data-tone=success]{color:#9fe6cf}
 @media (max-width: 340px) { #tabs button { letter-spacing: -.02em; padding-left: 0; padding-right: 0; } }
+/* room for the ring round a picked choice under its heading */
+#panel > div > h3 + .pick, #panel > div > h3 + .swatch, #panel > div > div > h3 + .swatch { margin-top: 7px; }

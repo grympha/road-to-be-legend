@@ -1,6 +1,6 @@
 /* Keeps the whole game on the device so it plays with no internet.
    After changing any file, raise the number so players get the new version. */
-const CACHE = 'road-to-be-legend-12';
+const CACHE = 'road-to-be-legend-13';
 /* the 3D and sound files are big, so they are kept as they are first used. Raise this number when one of them changes */
 const BIG = 'road-to-be-legend-3d-1';
 const FILES = ['./', 'index.html','analytics.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'css/game.css',
