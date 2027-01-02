@@ -262,7 +262,7 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
 
   const snap = S => ({ rm: S.rm, fans: S.fans, en: S.en, fam: S.fam, mood: mood(S), tight: S.tight });
   const diff = (S, a) => { const b = snap(S), o = {}; for (const k in b) o[k] = b[k] - a[k]; return o; };
-  E.startMonth = S => { S.w = 0; S.mc = {}; S.mev = 0; S.mb = { live: 0, pay: 0 }; S.start = snap(S); S.mst = { g: 0, b: 0, str: 0, q: 0 }; offers(S); E.dare(S); E.startWeek(S); };
+  E.startMonth = S => { S.q = null; S.w = 0; S.mc = {}; S.mev = 0; S.mb = { live: 0, pay: 0 }; S.start = snap(S); S.mst = { g: 0, b: 0, str: 0, q: 0 }; offers(S); E.dare(S); E.startWeek(S); };
   E.startWeek = S => {
     S.plan = Array(WEEK).fill(null); S.run = 0; S.gs = {}; S.wk = -1; S.wl = []; S.wi = []; S.pay = 0; S.ws = snap(S); S.queue = [];
     for (const o of S.offers) if (o.on && o.wk === S.w) { S.plan[o.d] = 'gig'; slot(S, o.d); }
@@ -284,6 +284,31 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
     S.queue = []; for (let d = 0; d < WEEK; d++) { S.queue.push(['day', d]); if (S.plan[d] === 'gig') S.queue.push(['aft', d]); if (d === ev) S.queue.push(['ev']); }
     S.queue.push(['wend']); S.now = { k: 'go' }; return E.next(S);
   };
+
+  /* ---------- quick weeks ---------- */
+  /* fills the empty days of a week around one aim. Whoever is worn out is looked after first */
+  E.AIMS = ['songs', 'tight', 'fans', 'care'];
+  E.fill = (S, f) => {
+    const n = [], add = (a, p) => { if (p > 0) n.push([a, p]); }, c = E.recCost(S), un = E.unrel(S).length || S.rec;
+    if (S.en < 44) add('rehat', S.en < 30 ? 4 : 2); if (mood(S) < 46) add('lepak', 2); if (S.fam < 40) add('rumah', 2);
+    if (f === 'songs') { if (un && (S.rec || S.rm > c * 1.25)) add('rakam', TAKE - S.take); else if (S.tier < 3 && S.rm < c * 1.25) add('busk', 2); if (S.draft || E.unrel(S).length < 3) add('tulis', SONG - S.wip); add('latih', 5); }
+    else if (f === 'tight') { add('latih', 5); add('lepak', 1); add('latih', 1); }
+    else if (f === 'fans') { add('promo', 3); add('busk', 2); add('latih', 2); }
+    else { add('rehat', 2); add('rumah', 2); add('lepak', 2); add('latih', 1); }
+    for (let d = 0; d < WEEK; d++) { if (S.plan[d]) continue; const q = n.find(x => x[1] > 0 && (x[0] !== 'rakam' || !E.recNo(S, d))); S.plan[d] = q ? q[0] : 'rehat'; if (q) q[1] -= E.parts(S, d); }
+  };
+  const low = S => [S.en < 25 && 'en', mood(S) < 32 && 'mood', S.fam < 25 && 'fam', S.rm < 90 && S.tier < 3 && 'rm'].filter(Boolean);
+  const quickGo = S => { if (S.q.f === 'mine') { if (S.q.n || !S.plan.some(a => a && a !== 'gig')) E.repeat(S); } else E.fill(S, S.q.f); S.run = 1; E.go(S); while (S.now.k === 'day') E.next(S); return S.now; };
+  /* from this week's plan to the end of the month. f is an aim, or 'mine' for the player's own week, again and again */
+  E.quick = (S, f) => { S.q = { f, n: 0, a: snap(S), low: low(S), t: S.tier, c: S.members.length, rows: [] }; S.qf = f; return quickGo(S); };
+  /* a quick week is over: note what it held, and why the run should stop here, if it should */
+  E.quickEnd = S => {
+    const n = S.now, q = S.q; if (n.k !== 'week' || !q || n.qd) return n.why || ''; const a = {}, x = { w: n.w, rm: n.d.rm, fans: n.d.fans, a: [], t: [] };
+    for (const r of S.wl) { if (r.a && !r.ill) a[r.a] = (a[r.a] || 0) + 1; if (r.t) x.t.push(r.t); if (r.gig) x.g = [r.gig, r.st || 0]; } x.a = Object.entries(a).sort((p, r) => r[1] - p[1]).slice(0, 3); q.rows.push(x); q.n++;
+    const bad = low(S).filter(k => !q.low.includes(k)); q.low.push(...bad); n.qd = 1;
+    n.why = n.notes.includes('sakit') ? 'sick' : S.members.length < q.c ? 'crew' : S.tier > q.t ? 'level' : bad[0] || (q.stop ? 'you' : ''); q.t = S.tier; q.c = S.members.length; delete q.stop; return n.why;
+  };
+  E.quickOn = S => { const w = S.now; if (w.k !== 'week' || !S.q) return S.now; if (w.w > 2 || w.over) return E.next(S); E.next(S); return S.now.k === 'plan' ? quickGo(S) : S.now; };
 
   /* one day is over: what it did */
   const dayDone = (S, d) => S.now = { k: 'day', i: d, d: diff(S, S.ds), il: S.wi.slice(S.ds.n) };
@@ -393,7 +418,7 @@ E.keyOffer = (S, w) => { if (S.tier < 6 && w < 4 && E.keyOpen(S)) S.offers.push(
   E.buy = (S, id) => { const g = R.GEAR[id]; if (S.gear[id] || T(S) < g.tier || g.era && !S.era || S.rm < g.rm) return false; S.rm -= g.rm; S.gear[id] = 1; return true; };
 
   /* anything a save might be missing */
-  E.fix = S => { if (!S || S.v !== 1 || !S.now || !Array.isArray(S.members)) return null; S.said ||= {}; S.queue ||= []; S.did ||= []; S.gone ||= []; S.gear ||= {}; S.stat ||= { best: 0, stars: 0, earned: 0, down: 0 }; S.uid ||= Math.floor(Math.random() * 1e9); if (!S.wv) toWeeks(S); if (S.wv === 1) toEvenings(S); E.rival(S); return S; };
+  E.fix = S => { if (!S || S.v !== 1 || !S.now || !Array.isArray(S.members)) return null; S.said ||= {}; S.queue ||= []; S.did ||= []; S.gone ||= []; S.gear ||= {}; S.stat ||= { best: 0, stars: 0, earned: 0, down: 0 }; if (S.q && (!Array.isArray(S.q.rows) || !Array.isArray(S.q.low) || S.now.k === 'plan')) S.q = null; S.uid ||= Math.floor(Math.random() * 1e9); if (!S.wv) toWeeks(S); if (S.wv === 1) toEvenings(S); E.rival(S); return S; };
   /* a career from when a song took fifteen parts and a recording eight: work already done counts for as much of the song as before, rounded up */
   const toEvenings = S => { const k = S.now.k; S.wv = 2; S.run = 0; S.draft = S.rec = null; S.wip = k === 'write' ? SONG : clamp(Math.ceil((S.wip || 0) * SONG / 15), 0, SONG - 1); S.take = k === 'record' ? TAKE : S.take >= 4 ? 1 : 0; S.wl ||= []; S.wi ||= []; if (k === 'write' || k === 'record') { S.ds = { ...snap(S), n: S.wi.length }; if (!S.wl.length) S.wl.push({ d: S.now.i ?? 5, a: k === 'write' ? 'tulis' : 'rakam', job: 0, ill: 0 }); } };
   /* a career from before the seven-day week: the month it was in carries on, at the same week, with the same bookings */

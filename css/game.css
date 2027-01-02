@@ -115,6 +115,16 @@ span.job { border: var(--line); font-weight: 700; }
 .cash { font-size: 14px; }
 .dock.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
 .dock.two .quiet { margin: 0; }
+.dock .laju { display: flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 6px; }
+.dock .laju svg, .qh svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.qk1 { display: grid; gap: 10px; }
+.qh { align-items: center; }
+.qh > span { display: inline-flex; padding: 3px 10px; border-radius: 99px; background: var(--ink); color: var(--yel); }
+.qk li { align-items: flex-start; }
+.qk li > b { flex-basis: 66px; }
+.aims .all { grid-column: 1 / -1; }
+.qk li > p strong { display: block; }
+.qk li > p small { margin: 0; }
 .dock .go small { display: block; font-size: 13px; font-weight: 600; line-height: 1.1; }
 .wk li > p small { display: block; font-size: 13px; }
 .act[aria-disabled=true] { opacity: .45; }
