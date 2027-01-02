@@ -2,7 +2,7 @@
 
 A band simulator set in Malaysia, in English and Malay. You are 21, with a guitar and four years before Abah wants you in a proper job. Find a drummer, a bassist and a guitarist, turn your bad days into songs, and climb from the night market stage to a festival abroad.
 
-- **Each month:** choose what to do in four weeks (work, practise, write, record, promote, lepak, family, rest) and accept gigs.
+- **Each week:** seven days. Work on weekdays or take the day off, pick what to do each evening and at the weekend (practise, write, record, promote, busk, lepak, family, rest), and play gigs on Saturday or Sunday, with a choice before and after each one.
 - **On stage:** tap a pad when a guitar pick lands on it, and hold the long ones. A streak multiplies your points. Play a whole run of golden picks to fill Padu, then tap the stage. On a computer, use D, F, J, K or the arrow keys, and Enter for Padu. Esc pauses.
 - **Nine styles:** rock ballad, punk, indie, reggae, joget, irama rock, rock kapak, ska and metal, each with its own beat, instruments and crowd moves.
 - **Crowds with taste:** every venue has styles it loves and styles it is hard to win over with. You see them before you pick your songs.

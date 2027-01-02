@@ -81,6 +81,12 @@
     shan2: { a: [['@wedge', 2, 96], ['shan', -40, 'idle', { l: 'cross', r: 'cross', say: 1, mood: 'angry' }], ['you', -12, 'idle', { l: 'pray', r: 'pray', mood: 'sad' }], ['x10', 26, 'idle', { l: 'point', r: 'hip', mood: 'angry' }]], crowded: 1, ok: { x10: { l: 'ok', r: 'hip', mood: 'happy' } } },
     haziq1: { a: [['@kit', 42, 86], ['haziq', -16, 'git', { e: .9, move: 'lean', mood: 'joy', shut: 1 }], ['you', 16, 'idle', { l: 'cross', r: 'face', mood: 'ok' }], ['drum', 46, 'idle', { l: 'chin', r: 'down', mood: 'ok' }]] },
     haziq2: { a: [['haziq', -14, 'idle', { r: 'give', rp: 'phone', l: 'pocket', say: 1, mood: 'ok' }], ['you', 20, 'idle', { l: 'down', r: 'chin', mood: 'sad' }]], novan: 0 },
+    din1: { a: [sit('din', -20, { l: 'face', r: 'hold', rp: 'teh', say: 1, mood: 'sad' }), sit('you', 16, { l: 'reach', r: 'table', mood: 'ok' }), T(-2, 48, ['teh', 'roti', 'teh'])], crowded: 1, ok: { din: { l: 'ok', mood: 'joy' } } },
+    din2: { a: [['din', -14, 'idle', { l: 'hold', lp: 'letter', r: 'chin', say: 1, mood: 'ok' }], ['you', 16, 'idle', { l: 'down', r: 'chin' }], ['x5', 42, 'idle', { l: 'hold', lp: 'trumpet', r: 'wave', mood: 'happy' }]], ok: { din: { l: 'cheer', r: 'cheer', lp: 0, mood: 'joy' } } },
+    priya1: { calm: 1, a: [['priya', -14, 'idle', { l: 'hold', lp: 'saxo', r: 'down', mood: 'ok', shut: 1, lids: 1, tilt: .12 }], ['you', 16, 'idle', { l: 'shrug', r: 'shrug', say: 1, mood: 'shock' }], ['m0', 44, 'idle', { l: 'chin', r: 'down', mood: 'ok' }]] },
+    priya2: { calm: 1, a: [['@bed', -4, 93, { id: 'x4', drip: 1, mood: 'happy' }], ['priya', -46, 'idle', { y: 95, l: 'hold', lp: 'saxo', r: 'heart', say: 1, mood: 'happy' }], ['you', 34, 'idle', { y: 95, on: 'git', l: 'down', r: 'ok', mood: 'happy' }]] },
+    ton1: { a: [['ton', -14, 'idle', { l: 'hold', lp: 'kompang', r: 'point', say: 1, mood: 'joy' }], ['you', 18, 'idle', { l: 'hold', lp: 'kompang', r: 'head', mood: 'shock' }], ['m0', 46, 'idle', { l: 'hold', lp: 'kompang', r: 'chin', mood: 'ok' }]], ok: { you: { l: 'hold', lp: 'kompang', r: 'cheer', mood: 'joy' } } },
+    ton2: { a: [['ton', -14, 'idle', { l: 'carry', lp: 'kain', r: 'face', say: 1, mood: 'sad' }], ['you', 18, 'idle', { l: 'carry', lp: 'kain', r: 'chin', mood: 'ok' }], ['m0', 46, 'idle', { l: 'hip', r: 'head', mood: 'shock' }]], ok: { ton: { l: 'cheer', r: 'cheer', lp: 0, mood: 'joy' } } },
     daniel1: { a: [['daniel', -6, 'idle', { l: 'pray', r: 'pray', say: 1, mood: 'ok' }], ['you', 26, 'idle', { r: 'ok', l: 'hip', mood: 'happy' }]], ok: { daniel: { l: 'cheer', r: 'cheer' } } },
     daniel2: { calm: 1, a: [['daniel', -6, 'idle', { l: 'read', r: 'read', both: 'letter', say: 1, mood: 'sad' }], ['you', 26, 'idle', { l: 'reach', r: 'down', mood: 'sad' }]] },
     rina1: { a: [['rina', -14, 'idle', { l: 'hold', lp: 'reed', r: 'face', say: 1, mood: 'sad' }], ['you', 18, 'idle', { l: 'chin', r: 'hip' }], ['m0', 46, 'idle', { l: 'pocket', r: 'pocket' }]] },
@@ -139,6 +145,9 @@
     t_wan: { a: [sit('wan', -14, { l: 'hold', lp: 'card', r: 'table', say: 1, mood: 'sad' }), sit('you', 16, { l: 'shoulder', r: 'table', mood: 'ok' }), T(0, 42, ['teh', 'folder', 'teh'])], crowded: 1 },
     t_shan: { a: [['shan', -14, 'idle', { l: 'cheer', r: 'cheer', jump: 1, say: 1, mood: 'joy' }], ['you', 22, 'idle', { l: 'clap', r: 'clap', mood: 'joy' }], ['@bass', 50, 92]] },
     t_haziq: { a: [['@gate', 26, 93], ['fan', 26, 'git', { y: 89, mood: 'joy' }], ['haziq', -14, 'git', { mood: 'happy', say: 1, e: .4 }], ['@moto', -48, 92]], rain: 1, novan: 1, tod: 'night' },
+    t_din: { a: [['din', -12, 'sit', { y: 93, l: 'table', r: 'hold', rp: 'trumpet', say: 1, mood: 'happy' }], ['you', 22, 'idle', { l: 'cross', r: 'face', mood: 'happy' }]] },
+    t_priya: { calm: 1, tod: 'night', a: [['priya', -12, 'idle', { l: 'hold', lp: 'saxo', r: 'heart', say: 1, mood: 'sad' }], ['you', 20, 'idle', { l: 'heart', r: 'down', mood: 'sad' }]] },
+    t_ton: { a: [['ton', -12, 'idle', { l: 'carry', lp: 'kain', r: 'point', say: 1, mood: 'happy' }], ['you', 20, 'idle', { l: 'chin', r: 'down', mood: 'joy' }]] },
     t_daniel: { a: [['daniel', -12, 'floor', { y: 94, l: 'hold', r: 'write', rp: 'brush', say: 1, mood: 'happy' }], ['you', 20, 'floor', { y: 95, l: 'heart', r: 'table', mood: 'sad', tear: 1 }]] },
     t_rina: { a: [['rina', -12, 'idle', { l: 'hold', lp: 'tab', r: 'point', say: 1, mood: 'happy' }], ['you', 20, 'idle', { l: 'face', r: 'down', mood: 'joy' }]] },
     t_nu: { a: [['nu', -10, 'floor', { y: 94, l: 'hold', lp: 'mic', r: 'ok', mood: 'happy', cans: 1, shut: 1 }], ['you', 22, 'floor', { y: 95, l: 'chin', r: 'table', mood: 'happy' }]] },
@@ -151,7 +160,8 @@
     noaward: { at: 'dewan', a: [sit('m0', -40, { r: 'eat', rp: 'spoon', mood: 'happy' }), sit('you', -12, { l: 'clap', r: 'clap', mood: 'ok' }), sit('m1', 16, { l: 'clap', r: 'clap' }), sit('m2', 42, { r: 'eat', rp: 'spoon' }), T(0, 78, ['sirap', 'nasi', 'ikan', 'nasi', 'sirap'], { cloth: W })], crowded: 1 },
     /* a week of this month */
     kerja: { a: [['x4', -22, 'idle', { y: 95, l: 'hip', r: 'reach', say: 1, mood: 'happy' }], ['you', 12, 'idle', { y: 84, l: 'give', lp: 'spanner', r: 'down', mood: 'happy' }], ['@counter', 26, 95, { on: ['box', 'brush'] }]] },
-    promo: { a: [['@hat', 4, 97], ['you', -8, 'vok', { e: .5, sing: 1, mood: 'joy' }], ['m0', 22, 'idle', { y: 91, l: 'clap', r: 'clap', mood: 'joy' }], ['m1', -38, 'idle', { y: 91, l: 'read', r: 'read', both: 'poster', mood: 'happy' }], ['x13', 50, 'idle', { y: 95, l: 'cheer', r: 'cheer', mood: 'joy' }]], stage: 0 },
+    busk: { a: [['@hat', 4, 97], ['you', -8, 'vok', { e: .5, sing: 1, mood: 'joy' }], ['m0', 22, 'idle', { y: 91, l: 'clap', r: 'clap', mood: 'joy' }], ['m1', -38, 'idle', { y: 91, l: 'read', r: 'read', both: 'poster', mood: 'happy' }], ['x13', 50, 'idle', { y: 95, l: 'cheer', r: 'cheer', mood: 'joy' }]], stage: 0 },
+    promo: { a: [['@board', 34, 88], ['you', 8, 'idle', { y: 91, l: 'read', r: 'read', both: 'poster', mood: 'happy' }], ['m0', -22, 'idle', { y: 93, l: 'hip', r: 'reach', say: 1, mood: 'joy' }], ['x13', -50, 'idle', { y: 95, l: 'down', r: 'chin', mood: 'happy' }], ['m1', 58, 'idle', { y: 93, l: 'hold', r: 'ok', lp: 'phone', mood: 'joy' }]], stage: 0 },
     lepak: { a: [sit('m0', -44, { r: 'hold', rp: 'cup', mood: 'joy', say: 1 }), sit('m1', -20, { l: 'face', r: 'table', mood: 'joy' }), sit('you', 4, { r: 'eat', rp: 'spoon', mood: 'joy' }), sit('m2', 28, { l: 'point', r: 'hold', rp: 'ais', mood: 'joy' }), sit('m3', 52, { r: 'cheer', mood: 'joy' }), T(3, 80, ['teh', 'roti', 'sirap', 'nasi', 'teh', 'roti', 'teh'])], crowded: 1 },
     rumah: { a: [sit('abah', -36, { l: 'table', r: 'eat', rp: 'spoon', mood: 'happy' }), sit('mak', -12, { r: 'give', rp: 'plate', mood: 'joy', say: 1 }), sit('you', 14, { l: 'table', r: 'eat', rp: 'spoon', mood: 'joy' }), sit('aina', 38, { l: 'point', r: 'table', mood: 'joy' }), T(0, 74, DINNER)] },
     rehat: { a: [['@mat', -6, 94, { id: 'you' }], ['@guitar', 48, 90], ['@lamp', -52, 86]], tod: 'night' },
@@ -173,6 +183,8 @@
   const roleOf = (S, r) => (S?.members || []).find(m => R.CAST[m.id]?.role === r)?.id, ROLE = { drum: 1, bass: 1, git: 1, key: 1 };
   /* who is really there: named people first, then the rest of the band in the open places */
   const cast = (sc, S, who) => { const used = {}, ids = sc.a.map(q => { const n = q[0]; if (n[0] === '@' || /^m\d$/.test(n)) return null; const id = n === 'low' ? (who && (S?.members || []).some(m => m.id === who) ? who : S?.members?.length ? S.members.reduce((a, m) => m.mood < a.mood ? m : a).id : 'kaksu') : ROLE[n] ? roleOf(S, n) : n; if (id) used[id] = 1; return id || 0; }), rest = (S?.members || []).map(m => m.id).filter(id => !used[id]); return ids.map((id, i) => id !== null ? id : sc.a[i][0][0] === '@' ? null : rest[+sc.a[i][0][1]] || 0); };
+
+  A.castOf = cast;
 
   /* key: which scene. o: t, who, mood, out (1 good, -1 bad), place when the scene doesn't say */
   A.scene = (c, w, h, key, o = {}, S) => {

@@ -1,0 +1,10 @@
+Recordings used by the game's band. All are free for any use (CC0 1.0, public domain dedication).
+
+kit.js     drum kit: Virtuosity Drums (Versilian Studios and Karoryfer Samples) and Unruly Drums (Karoryfer Samples)
+bas.js     electric bass: Growlybass (Karoryfer Samples)
+gtr.js     electric guitar: Black and Green Guitars (Karoryfer Samples)
+horn.js    trumpet and trombone: VSCO 2 Community Edition (Versilian Studios); tenor saxophone: Versilian Community Sample Library
+melayu.js  frame drums, hand drums, gong, plucked strings, mouth organ: Versilian Community Sample Library; shaker: Virtuosity Drums
+pno.js     piano: Versilian Community Sample Library
+
+The pieces were cut, levelled and packed for the game. The songs, tunes, words and singing are the game's own.

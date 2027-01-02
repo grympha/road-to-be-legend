@@ -17,11 +17,12 @@ function safeTree(v,depth=0){
 }
 function validateCareer(s){
  if(s===null)return;
- if(!plain(s)||s.v!==1||!word(s.name,100)||!word(s.band,100)||!plain(s.now)||!allowedNow.has(s.now.k)||!Array.isArray(s.members)||!Array.isArray(s.songs)||!Array.isArray(s.plan)||s.plan.length!==4)throw Error('Invalid band career');
+ if(!plain(s)||s.v!==1||!word(s.name,100)||!word(s.band,100)||!plain(s.now)||!allowedNow.has(s.now.k)||!Array.isArray(s.members)||!Array.isArray(s.songs)||!Array.isArray(s.plan)||s.plan.length!==(s.wv?7:4))throw Error('Invalid band career');
  for(const k of ['seed','m','wk','tier','tm','rm','en','fam','fans','tight','love','hype','voc','lirik','share','gigs','sid'])if(!number(s[k]))throw Error('Invalid career statistics');
  if(!Number.isInteger(s.m)||s.m<0||s.m>100000||!Number.isInteger(s.tier)||s.tier<1||s.tier>7)throw Error('Invalid career stage');
  for(const k of ['ilham','offers','shows','log'])if(!Array.isArray(s[k]))throw Error('Invalid career records');
- for(const k of ['look','gear','fl','seen','book'])if(!obj(s[k]))throw Error('Invalid career data');
+ if(s.wv&&(!Number.isInteger(s.w)||s.w<0||s.w>3||!Array.isArray(s.work)||s.work.length!==5||!Array.isArray(s.wl)||!obj(s.gs)||!obj(s.gd)))throw Error('Invalid week');
+ for(const k of ['look','gear','fl','seen',...(s.wv?[]:['book'])])if(!obj(s[k]))throw Error('Invalid career data');
  for(const m of s.members)if(!obj(m)||!word(m.id,80)||!number(m.mood)||!number(m.skill)||(globalThis.R?.CAST&&!globalThis.R.CAST[m.id]))throw Error('Invalid band member');
  for(const x of s.songs)if(!obj(x)||!number(x.id)||!word(x.t,120)||!word(x.g,60)||!word(x.th,60)||!number(x.seed)||!number(x.q)||!number(x.p)||(globalThis.R?.GENRES&&!globalThis.R.GENRES[x.g])||(globalThis.R?.THEMES&&!globalThis.R.THEMES[x.th]))throw Error('Invalid song');
  if(globalThis.R?.E?.fix&&!globalThis.R.E.fix(JSON.parse(JSON.stringify(s))))throw Error('Invalid saved career');

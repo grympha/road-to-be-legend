@@ -8,7 +8,7 @@
   };
 
   R.MONTHS = [['January', 'Januari'], ['February', 'Februari'], ['March', 'Mac'], ['April', 'April'], ['May', 'Mei'], ['June', 'Jun'], ['July', 'Julai'], ['August', 'Ogos'], ['September', 'September'], ['October', 'Oktober'], ['November', 'November'], ['December', 'Disember']];
-  R.ROLES = { drum: ['Drums', 'Dram'], bass: ['Bass', 'Bes'], git: ['Lead guitar', 'Gitar utama'], key: ['Keys', 'Keyboard'], vok: ['Vocals and guitar', 'Vokal dan gitar'] };
+  R.ROLES = { drum: ['Drums', 'Dram'], bass: ['Bass', 'Bes'], git: ['Lead guitar', 'Gitar utama'], key: ['Keys', 'Keyboard'], tr: ['Trumpet', 'Trompet'], sax: ['Saxophone', 'Saksofon'], perc: ['Percussion', 'Perkusi'], vok: ['Vocals and guitar', 'Vokal dan gitar'] };
 
   /* ---------- The band ---------- */
   R.CAST = {
@@ -44,6 +44,19 @@
       ad: ['Synths. I cross the Causeway daily, so I already know suffering.', 'Synth. Tiap hari aku lintas Tambak, jadi aku dah biasa derita.'],
       bio: ['Can hear a loose cable from the car park.', 'Boleh dengar kabel longgar dari tempat parking.'],
       plus: ['Produces your tracks: recording at half price, and it sounds better', 'Jadi penerbit: rakaman separuh harga dan bunyi lebih sedap'] },
+    /* extra players. A band is complete without them */
+    din: { role: 'tr', extra: 1, nick: 'Pak Din', name: 'Kamaruddin', from: ['Taiping', 'Taiping'], job: ['retired school bandmaster', 'pesara guru pancaragam sekolah'], skill: 60, perk: 'veteran',
+      ad: ['Trumpet. Retired, not tired. I bring my own chair.', 'Trompet. Dah bersara, belum penat. Kerusi saya bawa sendiri.'],
+      bio: ['Ironed his shirt for a gig in a car park. Has been on stage since before you were born.', 'Gosok baju untuk gig di tempat parking. Dah naik pentas sebelum kau lahir lagi.'],
+      plus: ['Has seen worse: a bad gig hurts everyone’s mood half as much', 'Dah biasa: gig teruk cuma jatuhkan mood separuh'] },
+    priya: { role: 'sax', extra: 1, nick: 'Priya', name: 'Priya Ramasamy', from: ['Ipoh', 'Ipoh'], job: ['night-shift nurse', 'jururawat syif malam'], skill: 55, perk: 'care',
+      ad: ['SAX. Free in the daytime, or at 3am. Please don’t call in between, I am with a patient.', 'SAKSOFON. Free waktu siang, atau pukul 3 pagi. Antara tu jangan call, saya dengan pesakit.'],
+      bio: ['Plays long notes as if nobody is in a hurry. Checks everyone’s water bottle.', 'Main not panjang macam tak ada siapa yang kejar masa. Periksa botol air semua orang.'],
+      plus: ['Looks after you: energy comes back faster every month', 'Jaga kesihatan kau: tenaga pulih lebih cepat setiap bulan'] },
+    ton: { role: 'perc', extra: 1, nick: 'Ton', name: 'Zaiton', from: ['Kuala Terengganu', 'Kuala Terengganu'], job: ['batik maker', 'pembuat batik'], skill: 53, perk: 'party',
+      ad: ['Kompang, congas, biscuit tins. If it’s round, I can play it.', 'Kompang, konga, tin biskut. Kalau bulat, saya boleh main.'],
+      bio: ['Learnt at other people’s weddings. Laughs louder than the drum kit.', 'Belajar di majlis kahwin orang. Ketawa lebih kuat daripada set dram.'],
+      plus: ['Gets people on their feet: every gig wins 10% more fans', 'Buat orang bangun menari: setiap gig dapat 10% lebih peminat'] },
   };
 
   R.PEOPLE = { abah: ['Abah', 'Abah'], mak: ['Mak', 'Mak'], aina: ['Aina, your sister', 'Aina, adik kau'], kaksu: ['Kak Su, Studio Tingkat Tiga', 'Kak Su, Studio Tingkat Tiga'], ros: ['Boss Ros, promoter', 'Boss Ros, promoter'], reza: ['Reza, singer of Kipas Meja', 'Reza, vokalis Kipas Meja'], nasir: ['Abang Nasir, Restoran Nasir Maju', 'Abang Nasir, Restoran Nasir Maju'], dila: ['Dila, who draws gig posters', 'Dila, pelukis poster gig'], longs: ['Pak Long', 'Pak Long'], dj: ['Radio DJ', 'DJ radio'], fan: ['A fan', 'Peminat'], you: ['You', 'Kau'] };
@@ -79,7 +92,7 @@
     joget: { n: ['Electric joget', 'Joget elektrik'], d: ['Nobody can sit down. Not even the aunties', 'Tak ada siapa boleh duduk. Mak cik pun bangun'], fit: { cinta: 8, rumah: 6, kawan: 7, marah: -5, mimpi: -2, malam: 4 } },
     irama: { n: ['Irama rock', 'Rock irama'], d: ['Kompang, gongs and a loud amp', 'Kompang, gong dan amp kuat'], fit: { cinta: 0, rumah: 11, kawan: 5, marah: 3, mimpi: 7, malam: -3 } },
     kapak: { n: ['Rock kapak', 'Rock kapak'], d: ['Long hair, twin guitars, one very high note', 'Rambut panjang, dua gitar, satu nota yang sangat tinggi'], fit: { cinta: 11, rumah: 4, kawan: 1, marah: 5, mimpi: 6, malam: -4 } },
-    ska: { n: ['Brass ska', 'Ska tiup'], d: ['Chopped guitar, loud trumpets, knees up', 'Gitar cincang, trompet kuat, lutut naik'], fit: { cinta: 1, rumah: -3, kawan: 11, marah: 3, mimpi: -1, malam: 8 } },
+    ska: { n: ['Ska', 'Ska'], d: ['Chopped guitar, walking bass, knees up. Loves a horn player', 'Gitar cincang, bass berjalan, lutut naik. Sedap kalau ada peniup'], fit: { cinta: 1, rumah: -3, kawan: 11, marah: 3, mimpi: -1, malam: 8 } },
     metal: { n: ['Heavy metal', 'Metal berat'], d: ['Two feet on the kick drum, hair everywhere', 'Dua kaki atas dram kick, rambut merata'], fit: { cinta: -6, rumah: -5, kawan: 3, marah: 12, mimpi: 8, malam: 6 } },
   };
 
@@ -98,16 +111,31 @@
     cairo: 'irama balada|metal', nairobi: 'reggae joget|metal', capetown: 'reggae ska|kapak'
   };
 
-  /* ---------- What to do with a week ---------- */
+  /* ---------- What to do with a day ---------- */
+  R.DAYS = [['Mon', 'Isn'], ['Tue', 'Sel'], ['Wed', 'Rab'], ['Thu', 'Kha'], ['Fri', 'Jum'], ['Sat', 'Sab'], ['Sun', 'Ahd']];
+  /* n is the name, s a short one for a narrow box */
   R.ACTS = {
-    kerja: { n: ['Day job', 'Kerja'], d: ['Hardware shop shift. Pays the bills.', 'Syif kedai hardware. Bayar bil.'] },
-    latih: { n: ['Practise', 'Berlatih'], d: ['Book the studio. The band gets tighter.', 'Sewa studio. Band makin padu.'] },
-    tulis: { n: ['Write', 'Tulis lagu'], d: ['Turn something that happened into a song.', 'Jadikan apa yang berlaku sebuah lagu.'] },
-    rakam: { n: ['Record', 'Rakam'], d: ['Record a song and release it.', 'Rakam lagu dan lancarkan.'] },
-    promo: { n: ['Promote', 'Promosi'], d: ['Busk, stick posters, post clips. New fans.', 'Busking, tampal poster, post klip. Peminat baru.'] },
-    lepak: { n: ['Lepak', 'Lepak'], d: ['Mamak with the band. Moods go up.', 'Mamak dengan band. Mood naik.'] },
-    rumah: { n: ['Family', 'Keluarga'], d: ['Eat at home, fix the fan, be a son.', 'Makan di rumah, baiki kipas, jadi anak.'] },
-    rehat: { n: ['Rest', 'Rehat'], d: ['Sleep. Properly.', 'Tidur. Betul-betul.'] },
+    latih: { n: ['Practise', 'Berlatih'], s: ['Practise', 'Latih'], d: ['Book the studio. The band gets tighter, and everybody gets better.', 'Sewa studio. Band makin padu, dan semua makin handal.'] },
+    tulis: { n: ['Write', 'Tulis lagu'], s: ['Write', 'Tulis'], d: ['Turn something that happened into a song. It takes a few sittings.', 'Jadikan apa yang berlaku sebuah lagu. Ambil beberapa kali duduk.'] },
+    rakam: { n: ['Record', 'Rakam'], s: ['Record', 'Rakam'], d: ['Record a song and release it. You pay the studio when it’s done.', 'Rakam lagu dan lancarkan. Studio dibayar bila siap.'] },
+    promo: { n: ['Promote', 'Promosi'], s: ['Promote', 'Promosi'], d: ['Stick posters and post clips. New fans.', 'Tampal poster dan post klip. Peminat baru.'] },
+    busk: { n: ['Busk', 'Busking'], s: ['Busk', 'Busking'], d: ['Play on the street. Small change, better singing, a few new fans.', 'Main tepi jalan. Duit kecil, suara makin bagus, sikit peminat baru.'] },
+    lepak: { n: ['Lepak', 'Lepak'], s: ['Lepak', 'Lepak'], d: ['Mamak with the band. Moods go up.', 'Mamak dengan band. Mood naik.'] },
+    rumah: { n: ['Family', 'Keluarga'], s: ['Family', 'Family'], d: ['Eat at home, fix the fan, be a son.', 'Makan di rumah, baiki kipas, jadi anak.'] },
+    rehat: { n: ['Rest', 'Rehat'], s: ['Rest', 'Rehat'], d: ['Sleep. Properly.', 'Tidur. Betul-betul.'] },
+  };
+  /* the hours before a show, and after it */
+  R.BEFORE = {
+    cek: { n: ['Soundcheck', 'Cuba bunyi'], s: ['Check', 'Cuba'], d: ['Before the gig: test every sound. The show starts stronger.', 'Sebelum gig: cuba semua bunyi. Persembahan mula lebih kuat.'] },
+    promo: { n: ['Promote', 'Promosi'], s: ['Promote', 'Promosi'], d: ['Before the gig: hand out flyers outside. More new fans tonight.', 'Sebelum gig: edar flyers di luar. Lebih ramai peminat baru malam ni.'] },
+    lepak: { n: ['Lepak', 'Lepak'], s: ['Lepak', 'Lepak'], d: ['Before the gig: eat together. Moods go up, and so does the buzz.', 'Sebelum gig: makan sama-sama. Mood naik, semangat pun naik.'] },
+    rehat: { n: ['Rest', 'Rehat'], s: ['Rest', 'Rehat'], d: ['Before the gig: lie down backstage. A little energy back.', 'Sebelum gig: baring belakang pentas. Dapat balik sikit tenaga.'] },
+  };
+  R.AFTERGIG = {
+    fan: { n: ['Meet the fans', 'Layan fans'], s: ['Fans', 'Fans'], d: ['After the gig: photos and signatures. More people remember you.', 'Lepas gig: bergambar dan sain. Lebih ramai ingat kau.'] },
+    jual: { n: ['Sell merch', 'Jual barang'], s: ['Sell', 'Jual'], d: ['After the gig: stickers and shirts from a folding table. Extra money.', 'Lepas gig: jual pelekat dan baju atas meja lipat. Duit lebih.'] },
+    lepak: { n: ['Lepak', 'Lepak'], s: ['Lepak', 'Lepak'], d: ['After the gig: mamak until two. The band is happier.', 'Lepas gig: mamak sampai pukul dua. Band lagi gembira.'] },
+    balik: { n: ['Go home', 'Balik rumah'], s: ['Home', 'Balik'], d: ['After the gig: straight to bed. Energy back, and Mak is relieved.', 'Lepas gig: terus tidur. Tenaga pulih, dan Mak lega.'] },
   };
 
   /* ---------- Things to buy ---------- */
@@ -237,6 +265,9 @@
     daniel: [['Good! Now everyone together.', 'Bagus! Sekarang sama-sama.'], ['My class says hello.', 'Budak kelas saya kirim salam.'], ['Breathe before the chorus.', 'Tarik nafas sebelum korus.']],
     rina: [['Found a bug in bar nine.', 'Ada bug di bar sembilan.'], ['Bah, let’s go.', 'Bah, jom.'], ['My grandma would like this one.', 'Nenek saya suka lagu ni.']],
     nu: [['There’s a hum. Can you hear it?', 'Ada bunyi hum. Dengar tak?'], ['Four hours at the Causeway today.', 'Empat jam dekat Tambak tadi.'], ['Let me fix the mix.', 'Biar aku betulkan mix.']],
+    din: [['Sit straight. It helps the note.', 'Duduk tegak. Nanti not pun tegak.'], ['In my day, one microphone.', 'Zaman saya, mikrofon satu saja.'], ['Who wants karipap?', 'Siapa nak karipap?']],
+    priya: [['Drink some water, all of you.', 'Minum air, semua orang.'], ['Shift starts at nine. One more?', 'Syif mula pukul sembilan. Sekali lagi?'], ['Hold that note. Hold it.', 'Tahan not tu. Tahan.']],
+    ton: [['Clap! Like a wedding!', 'Tepuk! Macam kenduri!'], ['My hands are blue. It’s dye.', 'Tangan biru. Pewarna ni.'], ['Who moved my tambourine?', 'Siapa alih tamborin aku?']],
     you: [['One more song before we go.', 'Satu lagu lagi sebelum balik.'], ['I have a line stuck in my head.', 'Ada satu baris melekat di kepala.'], ['Slow is fine. We’ll get there.', 'Lambat tak apa. Kita sampai juga.']],
     low: [['…', '…'], ['I’m tired, honestly.', 'Aku penat, sebenarnya.'], ['Are we even going anywhere?', 'Kita ni pergi mana sebenarnya?']],
   };

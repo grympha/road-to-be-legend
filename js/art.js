@@ -35,6 +35,9 @@
     daniel: { sk: 2, hair: 'cap', hk: C.deep, hk2: '#17143a', top: C.pink, in: C.white, leg: '#4b3f8f', beard: 1 },
     rina: { sk: 4, hair: 'long', hk: '#17143a', top: C.white, leg: C.red, beads: 1, phones: C.yel, fem: 1 },
     nu: { sk: 1, hair: 'tudung', hk: C.pink, top: C.ink, leg: C.blue, spec: 'big', phones: C.red, fem: 1 },
+    din: { sk: 2, hair: 'songkok', hk: '#26203f', top: C.blue, leg: C.ink, batik: C.yel, mo: 'thick', old: 1 },
+    priya: { sk: 3, hair: 'bob', hk: '#17143a', hk2: '#17143a', top: '#1d8f96', leg: '#4b3f8f', fem: 1, stud: 1 },
+    ton: { sk: 1, hair: 'tudung', hk: '#ff8e3a', top: '#7a4fd0', leg: '#7a4fd0', fem: 1 },
     abah: { sk: 2, hair: 'thin', hk: '#8d88ad', top: C.white, leg: C.blue, mo: 'thick', old: 1, plaid: 1 },
     mak: { sk: 1, hair: 'tudung', hk: C.yel, top: C.red, leg: C.deep, fem: 1, old: 1, flower: 1 },
     aina: { sk: 1, hair: 'tudung', hk: C.white, top: C.blue, leg: C.white, fem: 1, small: 1 },
@@ -196,13 +199,14 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   A.moods = m => m >= 72 ? 'joy' : m >= 52 ? 'happy' : m >= 34 ? 'ok' : m >= 20 ? 'sad' : 'angry';
   /* the band hanging out at base; o.play: practising together */
+  const BAG = A.BAG = { tr: 'trumpet', sax: 'saxo', perc: 'kompang' };
   A.base = (c, w, h, S, t, o = {}) => {
     const place = o.place || ['studio', 'studio', 'studio', 'bumbung', 'hotel', 'airport', 'rumah'][S.tier], L = A.lightOf(place), play = o.play; A.place(c, w, h, place, t, { crowded: 1, nohat: 1 });
     const n = S.members.length + 1, y = h * .93, gap = Math.min(w / (n + .3), h * .37), s = Math.min(h / 100 * .62, gap / 50), x0 = w / 2 - gap * (n - 1) / 2, list = [...S.members.map(m => m.id)], pos = {}; list.splice(Math.floor(n / 2), 0, 'you'); if (S.tier < 6) A.room(c, w, h, S, t, x0, h * .9, play);
     const P = list.map((id, i) => { const m = S.members.find(q => q.id === id), r = m && R.CAST[id].role, back = play && r === 'drum'; return { id, i, m, r, x: x0 + i * gap, y: back ? h * .86 : y - (i % 2 ? h * .045 : 0) }; }).sort((a, b) => a.y - b.y);
     P.forEach(d => { pos[d.id] = [d.x, d.y - A.tall(d.id, S) * s]; if (!(play && d.r === 'drum')) A.cast(c, d.x, d.y, s, { dir: -L.dir, len: .62, a: .2, tall: A.tall(d.id, S) }); });
-    A.lit(c, w, h, L, x => P.forEach(({ id, i, m, r, x: px, y: py }) => at(x, px, py, s, () => { const mood = play ? 'joy' : id === 'you' ? (S.en < 25 ? 'sad' : S.en < 50 ? 'ok' : 'happy') : A.moods(m.mood), low = mood === 'sad' || mood === 'angry', pose = id === 'you' ? 'vok' : r === 'git' ? 'git' : r === 'bass' ? 'bass' : play ? r === 'drum' ? 'drum' : 'key' : 'idle', idle = pose === 'idle' ? r === 'drum' ? { l: low ? 'cross' : 'hip', r: low ? 'cross' : 'hold', rp: low ? 0 : 'sticks' } : { l: low ? 'cross' : 'pocket', r: low ? 'chin' : Math.sin(t * .4 + i) > .6 ? 'ok' : 'hold', rp: low ? 0 : 'cup' } : {};
-      A.body(x, id, pose, { mood, beat: (t * (play ? 1.6 : .45) + (play ? 0 : i * .23)) % 1, e: play ? .55 : .16, t: t + i * 1.9, turn: play ? 0 : Math.sin(t * .3 + i * 2) * .5, sing: play && id === 'you' ? .3 + .5 * Math.abs(Math.sin(t * 5)) : 0, blink: (t + i * 1.3) % 4.1 < .13, ...idle }, S); if (play && r === 'drum') A.kit(x, (t * 1.6) % 1, .5, S.band); if (play && r === 'key') { x.translate(0, 2); [[-24, 20], [24, -20]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, -38); x.lineTo(b, 0); line(x, C.ink, 3); }); rr(x, -34, -46, 68, 10, 2); both(x, C.ink, 1.6); rect(x, -31, -43, 62, 5, C.white); for (let q = 0; q < 15; q++) if (q % 7 !== 2 && q % 7 !== 6) rect(x, -29 + q * 4.1, -43, 2.2, 3, C.ink); } })));
+    A.lit(c, w, h, L, x => P.forEach(({ id, i, m, r, x: px, y: py }) => at(x, px, py, s, () => { const mood = play ? 'joy' : id === 'you' ? (S.en < 25 ? 'sad' : S.en < 50 ? 'ok' : 'happy') : A.moods(m.mood), low = mood === 'sad' || mood === 'angry', pose = id === 'you' ? 'vok' : r === 'git' ? 'git' : r === 'bass' ? 'bass' : play ? r : 'idle', idle = pose === 'idle' ? r === 'drum' || BAG[r] ? { l: low ? 'cross' : 'hip', r: low ? 'cross' : 'hold', rp: low ? 0 : BAG[r] || 'sticks' } : { l: low ? 'cross' : 'pocket', r: low ? 'chin' : Math.sin(t * .4 + i) > .6 ? 'ok' : 'hold', rp: low ? 0 : 'cup' } : {};
+      A.body(x, id, pose, { mood, beat: (t * (play ? 1.6 : .45) + (play ? 0 : i * .23)) % 1, e: play ? .55 : .16, t: t + i * 1.9, turn: play ? 0 : Math.sin(t * .3 + i * 2) * .5, sing: play && id === 'you' ? .3 + .5 * Math.abs(Math.sin(t * 5)) : 0, blink: (t + i * 1.3) % 4.1 < .13, ...idle }, S); if (play && r === 'drum') A.kit(x, (t * 1.6) % 1, .5, S.band); if (play && r === 'perc') A.conga(x); if (play && r === 'key') { x.translate(0, 2); [[-24, 20], [24, -20]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, -38); x.lineTo(b, 0); line(x, C.ink, 3); }); rr(x, -34, -46, 68, 10, 2); both(x, C.ink, 1.6); rect(x, -31, -43, 62, 5, C.white); for (let q = 0; q < 15; q++) if (q % 7 !== 2 && q % 7 !== 6) rect(x, -29 + q * 4.1, -43, 2.2, 3, C.ink); } })));
     return pos;
   };
   /* ---------- gig posters ---------- */
